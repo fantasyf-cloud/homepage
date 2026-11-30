@@ -15,6 +15,7 @@
   .wallet b { font-size: 17px; color: #2f6fed; }
   .wallet .sub { display: block; font-size: 11.5px; color: #888; }
   .notice { margin-top: 14px; background: #fff7e0; border: 1px solid #ecd27a; border-radius: 10px; padding: 9px 12px; font-size: 12.5px; color: #6b5b12; line-height: 1.5; }
+  .notice.err { background: #fdecea; border-color: #e5a09a; color: #8c2b21; }
   .stats { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
   .stat { flex: 1 1 100px; background: #fff; border: 1px solid #d8dce3; border-radius: 10px; padding: 10px; text-align: center; }
   .stat b { display: block; font-size: 19px; color: #2f6fed; }
@@ -68,10 +69,12 @@
       <div class="logo">GGJUMP</div>
       <div class="tagline">퇴근 후 30분, 내게 맞는 경기도청 전입 합격수기부터.</div>
     </div>
-    <div class="wallet" id="walletBox">내 지갑 <b>로그인 필요</b><span class="sub">회원가입하면 체험 포인트 500,000P 지급 · 100P = 1원</span></div>
+    <div class="wallet" id="walletBox">내 지갑 <b>로그인 필요</b><span class="sub">회원가입하면 가입 포인트 500,000P 지급 · 100P = 1원</span></div>
   </header>
 
-  <div class="notice">이곳은 개인이 운영하는 비공식 학습자료실입니다. 구독은 수업용 모의 구독이며 실제 결제는 없습니다. GG포인트는 현금으로 충전·환전할 수 없습니다. 이 시연판의 회원 정보는 이 브라우저 안에만 저장됩니다.</div>
+  <div class="notice" id="topNotice">이곳은 개인이 운영하는 비공식 학습자료실입니다. 구독은 수업용 모의 구독이며 실제 결제는 없습니다. GG포인트는 현금으로 충전·환전할 수 없습니다. 회원 정보와 포인트는 서버에 저장되어, 다른 기기에서도 같은 계정으로 로그인할 수 있습니다.</div>
+  <div class="notice err" id="setupNotice" style="display:none;">서버 연결 준비 중입니다 — 회원 데이터베이스 초기 설정이 아직 끝나지 않아 가입·로그인이 열려 있지 않습니다. 콘텐츠 열람은 그대로 가능합니다.</div>
+  <div class="notice err" id="netNotice" style="display:none;">회원 서버에 연결할 수 없습니다. 네트워크 상태를 확인한 뒤 새로고침해 주세요. (회사망 등 일부 네트워크에서는 접속이 차단될 수 있습니다)</div>
 
   <div class="stats">
     <div class="stat"><b>2,930건</b><span>아카이브 기록</span></div>
@@ -86,9 +89,8 @@
     <div id="memberArea" style="display:none;">
       <p class="desc" id="memberInfo"></p>
       <button class="btn ghost small" id="logoutBtn">로그아웃</button>
-      <button class="btn ghost small" id="resetBtn">시연 데이터 초기화</button>
     </div>
-    <p class="sample-note">시연용 계정 — 합격선배 (비밀번호 1111, 수기 보상을 받은 합격자) · 준비후배 (비밀번호 1111, 포인트 0인 준비생). 두 계정을 오가며 선물이 실제로 오가는지 확인할 수 있습니다.</p>
+    <p class="sample-note">가입하면 500,000P가 지급됩니다 (본인 전용 — 구독 결제에만 쓸 수 있고 선물은 안 됩니다). 합격수기·정모 보상은 이전 가능한 포인트로 지급됩니다.</p>
   </section>
 
   <section>
@@ -150,7 +152,7 @@
       <div class="title" id="lockedTitle">🔒 연도별 핵심 정리 본문</div>
       <div class="body" id="lockedBody">구독하면 회차별 수기 비교와 자료집 전체를 열람할 수 있습니다.</div>
     </div>
-    <p class="price">월 구독료 <b>490,000P</b> (4,900원 상당) · 30일 이용</p>
+    <p class="price">월 구독료 <b>500,000P</b> (5,000원 상당) · 30일 이용</p>
     <button class="btn" id="subscribeBtn">포인트로 구독하기</button>
     <div class="msg" id="subMsg"></div>
   </section>
@@ -178,26 +180,50 @@
 
   <section>
     <h2>후배에게 한 달 구독 선물하기</h2>
-    <p class="desc">채택된 합격수기 1편에 550,000P를 드립니다 (월 최대 3편, 운영자 검토 후 지급). 받은 포인트는 후배에게 선물할 수 있고, 보낼 때 수수료 10%가 다음 수기 보상기금으로 돌아옵니다.</p>
+    <p class="desc">채택된 합격수기 1편에 550,000P를 드립니다 (월 최대 3편, 운영자 검토 후 지급). 선물은 이전 가능 포인트로만 할 수 있고, 보낼 때 수수료 50,000P가 다음 수기 보상기금으로 돌아옵니다.</p>
     <div class="giftflow">
       <div class="gbox"><b>550,000P</b><span>합격자가 보내면</span></div>
-      <div>→ 수수료 10% (55,000P는 보상기금으로 재적립)</div>
-      <div class="gbox"><b>495,000P</b><span>후배에게 도착</span></div>
-      <div>→ 구독료 490,000P를 채우고 <b>5,000P</b>가 남습니다</div>
+      <div>→ 수수료 50,000P (보상기금으로 재적립)</div>
+      <div class="gbox"><b>500,000P</b><span>후배에게 도착</span></div>
+      <div>→ 구독료 500,000P와 <b>정확히 같습니다</b></div>
     </div>
     <div class="form">
       <label for="giftTo">받는 사람 (다른 회원 선택)</label>
       <select id="giftTo"></select>
-      <input id="giftAmount" type="number" value="550000" min="1000" step="1000">
+      <input id="giftAmount" type="number" value="550000" min="50001" step="1000">
       <button class="btn" id="giftBtn">선물 보내기</button>
     </div>
     <div class="msg" id="giftMsg"></div>
+    <h2 style="margin-top:22px;">합격수기 · 정모 적립 신청</h2>
+    <p class="desc">다음카페에 합격수기를 올리거나 정모에 참여한 뒤 신청해 주세요. 운영자가 확인하면 550,000P (이전 가능)가 지급됩니다.</p>
+    <div class="form">
+      <select id="reqKind">
+        <option value="합격수기">합격수기</option>
+        <option value="정모참여">정모참여</option>
+      </select>
+      <input id="reqDetail" type="text" placeholder="카페 글 제목·링크 또는 정모 날짜">
+      <button class="btn ghost" id="reqBtn">적립 신청</button>
+    </div>
+    <div class="msg" id="reqMsg"></div>
+    <div class="ledger" id="reqBox"></div>
+  </section>
+
+  <section id="operatorSection" style="display:none;">
+    <h2>운영자 — 보상 지급</h2>
+    <p class="desc">신청 내역을 확인하고 지급하거나, 닉네임으로 바로 지급할 수 있습니다. 지급액은 이전 가능 포인트로 들어갑니다.</p>
+    <div class="ledger" id="opReqBox"></div>
+    <div class="form" style="margin-top:10px;">
+      <input id="opNick" type="text" placeholder="지급할 회원 닉네임">
+      <input id="opAmount" type="number" value="550000" min="1000" step="1000">
+      <button class="btn" id="opGrantBtn">바로 지급</button>
+    </div>
+    <div class="msg" id="opMsg"></div>
   </section>
 
   <section>
     <h2>포인트 장부</h2>
-    <div class="fund">수기 보상기금 잔액: <b id="fundBalance">0P</b> — 선물 수수료 10%가 여기에 쌓여 다음 합격수기 보상에 쓰입니다.</div>
-    <div class="ledger" id="ledgerBox"><p class="desc">아직 선물 기록이 없습니다.</p></div>
+    <div class="fund">수기 보상기금 잔액: <b id="fundBalance">—</b> — 선물 수수료 50,000P가 여기에 쌓여 다음 합격수기 보상에 쓰입니다.</div>
+    <div class="ledger" id="ledgerBox"><p class="desc">로그인하면 내 포인트 기록이 표시됩니다.</p></div>
   </section>
 
   <section>
@@ -210,75 +236,279 @@
 
   <footer>
     GGJUMP · tasy.net<br>
-    수업용 모의 구독 · 월 490,000 GG포인트 (4,900원 상당) · 실제 결제 없음
+    수업용 모의 구독 · 월 500,000 GG포인트 (5,000원 상당) · 실제 결제 없음
   </footer>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-  var LS = { users: "ggjump_users", session: "ggjump_session", ledger: "ggjump_ledger", fund: "ggjump_fund" };
+  var SUPABASE_URL = "https://scgfnkmwnrtknrsqnrns.supabase.co";
+  var SUPABASE_ANON_KEY = "sb_publishable_aMW8gMl7zgkgtU7-ZCKi1w_7LBqYnaW";
+  var SUB_PRICE = 500000, GIFT_FEE = 50000;
 
-  function seed() {
-    var users = {
-      "합격선배": { pw: "1111", role: "합격자", balance: 550000, subscribed: false },
-      "준비후배": { pw: "1111", role: "준비생", balance: 0, subscribed: false }
-    };
-    localStorage.setItem(LS.users, JSON.stringify(users));
-    localStorage.setItem(LS.ledger, JSON.stringify([]));
-    localStorage.setItem(LS.fund, "0");
-    localStorage.removeItem(LS.session);
-  }
-  if (!localStorage.getItem(LS.users)) seed();
+  var db = null;
+  var state = { ready: null, user: null, profile: null, directory: [] };
 
-  function loadUsers() { return JSON.parse(localStorage.getItem(LS.users)); }
-  function saveUsers(u) { localStorage.setItem(LS.users, JSON.stringify(u)); }
-  function me() { return localStorage.getItem(LS.session); }
   function fmt(n) { return Number(n).toLocaleString() + "P"; }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function setMsg(id, text, isErr) {
+    var m = document.getElementById(id);
+    if (!m) return;
+    m.textContent = text || "";
+    m.className = isErr ? "msg err" : "msg";
+  }
+  function errText(e) {
+    if (!e) return "알 수 없는 오류";
+    return e.message || String(e);
+  }
+
+  /* ---------- 서버 준비 상태 확인 (테이블이 없으면 '준비 중' 안내) ---------- */
+  async function checkSetup() {
+    try {
+      var res = await db.from("profiles").select("id").limit(1);
+      if (res.error) {
+        // PGRST205 등: 테이블이 아직 없음 = SQL 미실행
+        state.ready = false;
+      } else {
+        state.ready = true;
+      }
+    } catch (e) {
+      state.ready = false;
+      document.getElementById("netNotice").style.display = "block";
+    }
+    document.getElementById("setupNotice").style.display = state.ready ? "none" : "block";
+  }
+
+  /* ---------- 데이터 로드 ---------- */
+  async function loadProfile() {
+    state.profile = null;
+    if (!state.user) return;
+    var res = await db.from("profiles").select("*").eq("id", state.user.id).single();
+    if (res.error) {
+      // 로그인됐지만 프로필이 없음 = 초기 설정(SQL)이 안 끝난 상태
+      state.ready = false;
+      document.getElementById("setupNotice").style.display = "block";
+      return;
+    }
+    state.profile = res.data;
+  }
+
+  async function loadDirectory() {
+    state.directory = [];
+    if (!state.user) return;
+    var res = await db.from("member_directory").select("id, nickname, role").order("nickname");
+    if (!res.error && res.data) state.directory = res.data;
+  }
+
+  async function loadFund() {
+    var res = await db.from("reward_fund").select("balance").single();
+    var box = document.getElementById("fundBalance");
+    if (res.error) { box.textContent = "—"; return; }
+    box.textContent = fmt(res.data.balance);
+  }
+
+  async function loadLedger() {
+    var box = document.getElementById("ledgerBox");
+    if (!state.user) {
+      box.innerHTML = '<p class="desc">로그인하면 내 포인트 기록이 표시됩니다.</p>';
+      return;
+    }
+    var res = await db.from("points_ledger")
+      .select("kind, bucket, amount, counterparty_nickname, note, created_at")
+      .eq("user_id", state.user.id)
+      .order("created_at", { ascending: false }).limit(50);
+    if (res.error) {
+      box.innerHTML = '<p class="desc">포인트 기록을 불러오지 못했습니다: ' + esc(errText(res.error)) + "</p>";
+      return;
+    }
+    if (!res.data.length) {
+      box.innerHTML = '<p class="desc">아직 포인트 기록이 없습니다.</p>';
+      return;
+    }
+    box.innerHTML = res.data.map(function (r) {
+      var when = new Date(r.created_at).toLocaleString("ko-KR");
+      var bucket = r.bucket === "own" ? "본인 전용" : "이전 가능";
+      var cp = r.counterparty_nickname ? " · 상대 " + esc(r.counterparty_nickname) : "";
+      var note = r.note ? " · " + esc(r.note) : "";
+      var sign = r.amount > 0 ? "+" : "";
+      return '<div class="row">' + when + " · <b>" + esc(r.kind) + "</b> · " + bucket + " " +
+        sign + fmt(r.amount) + cp + note + "</div>";
+    }).join("");
+  }
+
+  async function loadRequests() {
+    var box = document.getElementById("reqBox");
+    box.innerHTML = "";
+    if (!state.user) return;
+    var res = await db.from("reward_requests")
+      .select("kind, detail, status, created_at")
+      .eq("user_id", state.user.id)
+      .order("created_at", { ascending: false }).limit(20);
+    if (res.error || !res.data || !res.data.length) return;
+    box.innerHTML = "<p class='desc' style='margin-top:8px;'>내 신청 내역</p>" + res.data.map(function (r) {
+      return '<div class="row">' + new Date(r.created_at).toLocaleString("ko-KR") + " · " +
+        esc(r.kind) + " · " + esc(r.detail || "") + " · <b>" + esc(r.status) + "</b></div>";
+    }).join("");
+  }
+
+  async function loadOperatorRequests() {
+    var sec = document.getElementById("operatorSection");
+    var box = document.getElementById("opReqBox");
+    if (!state.profile || state.profile.role !== "운영자") {
+      sec.style.display = "none";
+      return;
+    }
+    sec.style.display = "block";
+    var res = await db.from("reward_requests")
+      .select("id, nickname, kind, detail, status, created_at")
+      .eq("status", "신청")
+      .order("created_at", { ascending: true }).limit(50);
+    if (res.error) {
+      box.innerHTML = '<p class="desc">신청 내역을 불러오지 못했습니다: ' + esc(errText(res.error)) + "</p>";
+      return;
+    }
+    if (!res.data.length) {
+      box.innerHTML = '<p class="desc">대기 중인 신청이 없습니다.</p>';
+      return;
+    }
+    box.innerHTML = res.data.map(function (r) {
+      return '<div class="row">' + new Date(r.created_at).toLocaleString("ko-KR") + " · <b>" +
+        esc(r.nickname) + "</b> · " + esc(r.kind) + " · " + esc(r.detail || "") +
+        ' <button class="btn small" data-grant-req="' + r.id + '" data-nick="' + esc(r.nickname) +
+        '">550,000P 지급</button></div>';
+    }).join("");
+    box.querySelectorAll("[data-grant-req]").forEach(function (btn) {
+      btn.addEventListener("click", async function () {
+        btn.disabled = true;
+        var r = await db.rpc("grant_reward", {
+          to_nickname: btn.getAttribute("data-nick"),
+          amount: 550000,
+          req_id: Number(btn.getAttribute("data-grant-req"))
+        });
+        handleRpcResult(r, "opMsg");
+        await refreshAll();
+      });
+    });
+  }
+
+  /* ---------- 화면 렌더링 ---------- */
+  function isSubscribed() {
+    return !!(state.profile && state.profile.subscribed_until &&
+      new Date(state.profile.subscribed_until) > new Date());
+  }
 
   function renderWallet() {
-    var nick = me(), users = loadUsers(), box = document.getElementById("walletBox");
-    if (nick && users[nick]) {
-      box.innerHTML = nick + "님 지갑 <b>" + fmt(users[nick].balance) + "</b><span class='sub'>" + users[nick].role + (users[nick].subscribed ? " · 구독 중" : "") + " · 100P = 1원</span>";
+    var box = document.getElementById("walletBox");
+    if (state.profile) {
+      var total = state.profile.own_points + state.profile.transferable_points;
+      box.innerHTML = esc(state.profile.nickname) + "님 지갑 <b>" + fmt(total) + "</b>" +
+        "<span class='sub'>본인 전용 " + fmt(state.profile.own_points) + " · 이전 가능 " +
+        fmt(state.profile.transferable_points) + (isSubscribed() ? " · 구독 중" : "") + " · 100P = 1원</span>";
     } else {
-      box.innerHTML = "내 지갑 <b>로그인 필요</b><span class='sub'>회원가입하면 체험 포인트 500,000P 지급 · 100P = 1원</span>";
+      box.innerHTML = "내 지갑 <b>로그인 필요</b><span class='sub'>회원가입하면 가입 포인트 500,000P 지급 · 100P = 1원</span>";
     }
   }
 
   function renderAuth() {
-    var nick = me(), users = loadUsers();
     var auth = document.getElementById("authArea"), member = document.getElementById("memberArea");
-    if (nick && users[nick]) {
+    if (state.user && state.profile) {
       auth.style.display = "none";
       member.style.display = "block";
       document.getElementById("memberInfo").textContent =
-        nick + "님 · " + users[nick].role + " · 잔액 " + fmt(users[nick].balance) + (users[nick].subscribed ? " · 자료집 구독 중" : " · 미구독");
+        state.profile.nickname + "님 · " + state.profile.role +
+        " · 본인 전용 " + fmt(state.profile.own_points) +
+        " · 이전 가능 " + fmt(state.profile.transferable_points) +
+        (isSubscribed()
+          ? " · 자료집 구독 중 (~" + new Date(state.profile.subscribed_until).toLocaleDateString("ko-KR") + ")"
+          : " · 미구독");
+      return;
+    }
+    auth.style.display = "block";
+    member.style.display = "none";
+    var disabled = state.ready ? "" : " disabled";
+    auth.innerHTML =
+      '<div class="form"><input id="loginEmail" type="email" placeholder="이메일" autocomplete="email"><input id="loginPw" type="password" placeholder="비밀번호" autocomplete="current-password"><button class="btn" id="loginBtn"' + disabled + '>로그인</button></div>' +
+      '<div class="form"><input id="signEmail" type="email" placeholder="가입 이메일" autocomplete="email"><input id="signPw" type="password" placeholder="새 비밀번호 (6자 이상)" autocomplete="new-password">' +
+      '<input id="signNick" type="text" placeholder="닉네임">' +
+      '<select id="signRole"><option value="준비생">준비생</option><option value="합격자">합격자</option></select>' +
+      '<button class="btn ghost" id="signBtn"' + disabled + '>회원가입 (가입 포인트 500,000P 지급)</button></div>' +
+      '<div class="msg" id="authMsg"></div>';
+    if (!state.ready) {
+      setMsg("authMsg", "서버 연결 준비 중이라 아직 가입·로그인을 쓸 수 없습니다.", true);
+      return;
+    }
+    document.getElementById("loginBtn").addEventListener("click", async function () {
+      var email = document.getElementById("loginEmail").value.trim();
+      var pw = document.getElementById("loginPw").value;
+      if (!email || !pw) { setMsg("authMsg", "이메일과 비밀번호를 입력해 주세요.", true); return; }
+      var r = await db.auth.signInWithPassword({ email: email, password: pw });
+      if (r.error) { setMsg("authMsg", "로그인 실패: " + errText(r.error), true); return; }
+      state.user = r.data.user;
+      await refreshAll();
+    });
+    document.getElementById("signBtn").addEventListener("click", async function () {
+      var email = document.getElementById("signEmail").value.trim();
+      var pw = document.getElementById("signPw").value;
+      var nick = document.getElementById("signNick").value.trim();
+      var role = document.getElementById("signRole").value;
+      if (!email || !pw || !nick) { setMsg("authMsg", "이메일·비밀번호·닉네임을 모두 입력해 주세요.", true); return; }
+      if (pw.length < 6) { setMsg("authMsg", "비밀번호는 6자 이상이어야 합니다.", true); return; }
+      var r = await db.auth.signUp({
+        email: email, password: pw,
+        options: { data: { nickname: nick, role: role } }
+      });
+      if (r.error) { setMsg("authMsg", "가입 실패: " + errText(r.error), true); return; }
+      if (r.data.session) {
+        state.user = r.data.user;
+        setMsg("authMsg", "가입이 완료됐습니다. 가입 포인트 500,000P (본인 전용)가 지급됐습니다.");
+        await refreshAll();
+      } else {
+        // 이메일 확인이 켜져 있는 경우: 세션이 바로 안 생김
+        setMsg("authMsg", "가입 신청이 접수됐습니다. 입력한 이메일로 온 확인 메일의 링크를 누른 뒤, 위에서 로그인해 주세요. (확인 전에는 로그인이 안 됩니다)", false);
+      }
+    });
+  }
+
+  function renderGiftTargets() {
+    var sel = document.getElementById("giftTo");
+    sel.innerHTML = "";
+    var others = state.directory.filter(function (m) {
+      return !state.profile || m.id !== state.profile.id;
+    });
+    if (!state.user) {
+      sel.innerHTML = '<option value="">로그인하면 회원을 선택할 수 있습니다</option>';
+      return;
+    }
+    if (!others.length) {
+      sel.innerHTML = '<option value="">받을 회원이 없습니다</option>';
+      return;
+    }
+    others.forEach(function (m) {
+      var o = document.createElement("option");
+      o.value = m.nickname;
+      o.textContent = m.nickname + " (" + m.role + ")";
+      sel.appendChild(o);
+    });
+  }
+
+  function renderSubState() {
+    var b = document.getElementById("subscribeBtn");
+    if (isSubscribed()) {
+      document.getElementById("lockedTitle").textContent = "연도별 핵심 정리 본문 — 열람 가능";
+      document.getElementById("lockedBody").textContent = "구독이 완료되어 자료집 전체와 회차별 수기 비교가 열렸습니다. (시연용 화면)";
+      b.disabled = true; b.textContent = "구독 중";
     } else {
-      auth.style.display = "block";
-      member.style.display = "none";
-      auth.innerHTML =
-        '<div class="form"><input id="loginNick" placeholder="닉네임"><input id="loginPw" type="password" placeholder="비밀번호"><button class="btn" id="loginBtn">로그인</button></div>' +
-        '<div class="form"><input id="signNick" placeholder="새 닉네임"><input id="signPw" type="password" placeholder="새 비밀번호">' +
-        '<select id="signRole"><option value="준비생">준비생</option><option value="합격자">합격자</option></select>' +
-        '<button class="btn ghost" id="signBtn">회원가입 (체험 500,000P 지급)</button></div>' +
-        '<div class="msg" id="authMsg"></div>';
-      document.getElementById("loginBtn").addEventListener("click", function () {
-        var n = document.getElementById("loginNick").value.trim(), p = document.getElementById("loginPw").value;
-        var u = loadUsers();
-        if (u[n] && u[n].pw === p) { localStorage.setItem(LS.session, n); refresh(); }
-        else { var m = document.getElementById("authMsg"); m.textContent = "닉네임이나 비밀번호가 맞지 않습니다."; m.className = "msg err"; }
-      });
-      document.getElementById("signBtn").addEventListener("click", function () {
-        var n = document.getElementById("signNick").value.trim(), p = document.getElementById("signPw").value;
-        var r = document.getElementById("signRole").value, u = loadUsers(), m = document.getElementById("authMsg");
-        if (!n || !p) { m.textContent = "닉네임과 비밀번호를 입력해 주세요."; m.className = "msg err"; return; }
-        if (u[n]) { m.textContent = "이미 있는 닉네임입니다."; m.className = "msg err"; return; }
-        u[n] = { pw: p, role: r, balance: 500000, subscribed: false };
-        saveUsers(u);
-        localStorage.setItem(LS.session, n);
-        refresh();
-      });
+      document.getElementById("lockedTitle").textContent = "🔒 연도별 핵심 정리 본문";
+      document.getElementById("lockedBody").textContent = "구독하면 회차별 수기 비교와 자료집 전체를 열람할 수 있습니다.";
+      b.disabled = false; b.textContent = "포인트로 구독하기";
     }
   }
 
+  /* ---------- 콘텐츠 검색 (기존 기능 유지) ---------- */
   var data = [
     { year: 2026, stage: "면접", title: "2026 제2회 면접 후기 — 발표면접 준비 과정", body: "발표면접은 당일 주제를 받고 30분간 보고서를 쓰는 형식. 사전조사서에서 쓴 경험을 발표와 연결하는 연습이 핵심이었다는 기록. (예시)", free: true },
     { year: 2026, stage: "필기", title: "2026 제2회 필기 기록 — 논술 주제와 준비 방법", body: "논술은 경기도 주요 시책에서 출제. 도정 자료를 평소에 읽어둔 것이 도움이 됐다는 준비 과정 기록. (예시)", free: true },
@@ -288,11 +518,6 @@
     { year: 2024, stage: "필기", title: "2024 필기 기록 — 퇴근 후 30분 공부 루틴", body: "짧은 시간을 쪼개 연도별 기록을 돌려본 루틴 정리. (예시)", free: true }
   ];
   var curYear = "all", curStage = "all";
-
-  function isSubscribed() {
-    var nick = me(), users = loadUsers();
-    return !!(nick && users[nick] && users[nick].subscribed);
-  }
 
   function render() {
     var kw = document.getElementById("keyword").value.trim();
@@ -329,102 +554,99 @@
   bindFilters("stageFilters", "data-stage", function (v) { curStage = v; });
   document.getElementById("keyword").addEventListener("input", render);
 
-  document.getElementById("subscribeBtn").addEventListener("click", function () {
-    var nick = me(), users = loadUsers(), msg = document.getElementById("subMsg");
-    msg.className = "msg";
-    if (!nick) { msg.textContent = "먼저 로그인해 주세요. 회원가입하면 체험 포인트 500,000P가 지급됩니다."; msg.className = "msg err"; return; }
-    if (users[nick].subscribed) { msg.textContent = "이미 구독 중입니다."; return; }
-    if (users[nick].balance < 490000) { msg.textContent = "포인트가 부족합니다. 현재 잔액 " + fmt(users[nick].balance); msg.className = "msg err"; return; }
-    users[nick].balance -= 490000;
-    users[nick].subscribed = true;
-    saveUsers(users);
-    document.getElementById("lockedTitle").textContent = "연도별 핵심 정리 본문 — 열람 가능";
-    document.getElementById("lockedBody").textContent = "구독이 완료되어 자료집 전체와 회차별 수기 비교가 열렸습니다. (시연용 화면)";
-    msg.textContent = "모의 구독 완료 — 490,000P가 차감됐습니다. 실제 결제는 없습니다.";
-    refresh();
-  });
-
-  function renderGiftTargets() {
-    var nick = me(), users = loadUsers(), sel = document.getElementById("giftTo");
-    sel.innerHTML = "";
-    Object.keys(users).forEach(function (n) {
-      if (n === nick) return;
-      var o = document.createElement("option");
-      o.value = n; o.textContent = n + " (" + users[n].role + ", 잔액 " + fmt(users[n].balance) + ")";
-      sel.appendChild(o);
-    });
-    if (!sel.options.length) {
-      var o = document.createElement("option");
-      o.textContent = "받을 회원이 없습니다";
-      sel.appendChild(o);
-    }
+  /* ---------- RPC 결과 처리 ---------- */
+  function handleRpcResult(r, msgId) {
+    if (r.error) { setMsg(msgId, "처리 실패: " + errText(r.error), true); return false; }
+    var d = r.data || {};
+    if (d.ok === false) { setMsg(msgId, d.message || "처리할 수 없습니다.", true); return false; }
+    setMsg(msgId, d.message || "완료됐습니다.");
+    return true;
   }
 
-  document.getElementById("giftBtn").addEventListener("click", function () {
-    var nick = me(), users = loadUsers(), msg = document.getElementById("giftMsg");
-    msg.className = "msg";
-    if (!nick) { msg.textContent = "먼저 로그인해 주세요."; msg.className = "msg err"; return; }
+  document.getElementById("subscribeBtn").addEventListener("click", async function () {
+    if (!state.user) { setMsg("subMsg", "먼저 로그인해 주세요. 회원가입하면 가입 포인트 500,000P가 지급됩니다.", true); return; }
+    if (!state.ready) { setMsg("subMsg", "서버 연결 준비 중이라 아직 구독을 쓸 수 없습니다.", true); return; }
+    var r = await db.rpc("subscribe_membership");
+    if (handleRpcResult(r, "subMsg")) {
+      setMsg("subMsg", "모의 구독 완료 — 500,000P가 차감됐습니다. 실제 결제는 없습니다.");
+    }
+    await refreshAll();
+  });
+
+  document.getElementById("giftBtn").addEventListener("click", async function () {
+    if (!state.user) { setMsg("giftMsg", "먼저 로그인해 주세요.", true); return; }
     var to = document.getElementById("giftTo").value;
     var amount = Number(document.getElementById("giftAmount").value);
-    if (!users[to]) { msg.textContent = "받는 사람을 선택해 주세요."; msg.className = "msg err"; return; }
-    if (!amount || amount < 1000) { msg.textContent = "금액을 1,000P 이상 입력해 주세요."; msg.className = "msg err"; return; }
-    if (users[nick].balance < amount) { msg.textContent = "잔액이 부족합니다. 현재 " + fmt(users[nick].balance); msg.className = "msg err"; return; }
-    var fee = Math.floor(amount * 0.10), arrive = amount - fee;
-    users[nick].balance -= amount;
-    users[to].balance += arrive;
-    saveUsers(users);
-    var fund = Number(localStorage.getItem(LS.fund) || 0) + fee;
-    localStorage.setItem(LS.fund, String(fund));
-    var ledger = JSON.parse(localStorage.getItem(LS.ledger) || "[]");
-    ledger.unshift({ from: nick, to: to, amount: amount, fee: fee, arrive: arrive, when: new Date().toLocaleString("ko-KR") });
-    localStorage.setItem(LS.ledger, JSON.stringify(ledger));
-    msg.textContent = nick + "님 → " + to + "님: " + fmt(amount) + "를 보내 수수료 " + fmt(fee) + "가 보상기금에 쌓이고, " + fmt(arrive) + "가 도착했습니다.";
-    refresh();
+    if (!to) { setMsg("giftMsg", "받는 사람을 선택해 주세요.", true); return; }
+    if (!amount || amount <= GIFT_FEE) { setMsg("giftMsg", "금액은 수수료 50,000P보다 크게 입력해 주세요.", true); return; }
+    var r = await db.rpc("gift_points", { to_nickname: to, amount: amount });
+    handleRpcResult(r, "giftMsg");
+    await refreshAll();
   });
 
-  function renderLedger() {
-    document.getElementById("fundBalance").textContent = fmt(Number(localStorage.getItem(LS.fund) || 0));
-    var ledger = JSON.parse(localStorage.getItem(LS.ledger) || "[]");
-    var box = document.getElementById("ledgerBox");
-    if (!ledger.length) { box.innerHTML = '<p class="desc">아직 선물 기록이 없습니다.</p>'; return; }
-    box.innerHTML = ledger.map(function (r) {
-      return '<div class="row">' + r.when + " · <b>" + r.from + "</b> → <b>" + r.to + "</b> · 보낸 금액 " + fmt(r.amount) + " · 수수료 " + fmt(r.fee) + " · 도착 " + fmt(r.arrive) + "</div>";
-    }).join("");
-  }
+  document.getElementById("reqBtn").addEventListener("click", async function () {
+    if (!state.user) { setMsg("reqMsg", "먼저 로그인해 주세요.", true); return; }
+    var kind = document.getElementById("reqKind").value;
+    var detail = document.getElementById("reqDetail").value.trim();
+    var r = await db.rpc("request_reward", { req_kind: kind, req_detail: detail });
+    handleRpcResult(r, "reqMsg");
+    await refreshAll();
+  });
 
-  function renderSubState() {
-    if (isSubscribed()) {
-      document.getElementById("lockedTitle").textContent = "연도별 핵심 정리 본문 — 열람 가능";
-      document.getElementById("lockedBody").textContent = "구독이 완료되어 자료집 전체와 회차별 수기 비교가 열렸습니다. (시연용 화면)";
-      var b = document.getElementById("subscribeBtn");
-      b.disabled = true; b.textContent = "구독 중 (30일)";
-    } else {
-      document.getElementById("lockedTitle").textContent = "🔒 연도별 핵심 정리 본문";
-      document.getElementById("lockedBody").textContent = "구독하면 회차별 수기 비교와 자료집 전체를 열람할 수 있습니다.";
-      var b2 = document.getElementById("subscribeBtn");
-      b2.disabled = false; b2.textContent = "포인트로 구독하기";
+  document.getElementById("opGrantBtn").addEventListener("click", async function () {
+    var nick = document.getElementById("opNick").value.trim();
+    var amount = Number(document.getElementById("opAmount").value);
+    if (!nick || !amount) { setMsg("opMsg", "닉네임과 금액을 입력해 주세요.", true); return; }
+    var r = await db.rpc("grant_reward", { to_nickname: nick, amount: amount, req_id: null });
+    handleRpcResult(r, "opMsg");
+    await refreshAll();
+  });
+
+  document.getElementById("logoutBtn").addEventListener("click", async function () {
+    if (db) await db.auth.signOut();
+    state.user = null;
+    state.profile = null;
+    await refreshAll();
+  });
+
+  /* ---------- 초기화 ---------- */
+  async function refreshAll() {
+    if (state.user) {
+      await loadProfile();
+      await loadDirectory();
     }
-  }
-
-  function refresh() {
     renderWallet();
     renderAuth();
     renderGiftTargets();
-    renderLedger();
     renderSubState();
+    await loadFund();
+    await loadLedger();
+    await loadRequests();
+    await loadOperatorRequests();
     render();
   }
 
-  document.getElementById("logoutBtn").addEventListener("click", function () {
-    localStorage.removeItem(LS.session);
-    refresh();
-  });
-  document.getElementById("resetBtn").addEventListener("click", function () {
-    seed();
-    refresh();
-  });
-
-  refresh();
+  (async function init() {
+    if (!window.supabase) {
+      document.getElementById("netNotice").style.display = "block";
+      state.ready = false;
+      document.getElementById("setupNotice").style.display = "block";
+      renderAuth();
+      render();
+      return;
+    }
+    db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    await checkSetup();
+    var sessionRes = await db.auth.getSession();
+    if (sessionRes.data && sessionRes.data.session) {
+      state.user = sessionRes.data.session.user;
+    }
+    db.auth.onAuthStateChange(function (_event, session) {
+      state.user = session ? session.user : null;
+      refreshAll();
+    });
+    await refreshAll();
+  })();
 </script>
 <footer style="max-width:880px;margin:26px auto 10px;padding:16px 20px;background:#fff;border:1px solid #d8dce3;border-radius:12px;font-family:'Malgun Gothic',sans-serif;font-size:13.5px;line-height:2;color:#333">
   <b>GGJUMP 함께 보기</b><br>
