@@ -15,6 +15,7 @@ PDF_BUTTON_EXCLUDE = {"엄마가될자격.pdf"}
 CUSTOM_BUTTONS = [
     ("카카오톡뷰어", "kakaotalk-viewer.html", "btn"),          # 카톡 TXT·HWPX 뷰어 도구
     ("동해냥", "donghae.html", "btn btn-gold"),     # 동해 바다 고양이 (골드 옐로우)
+    ("GGJUMP", "ggjump/", "btn btn-gold"),          # 경기도청 전입시험 자료실
 ]
 
 # 이 스크립트가 있는 디렉토리를 작업 경로로 사용
