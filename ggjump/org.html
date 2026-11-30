@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GGJUMP AI 팀 조직도</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; background: #f4f5f7; color: #1c1e21; padding: 28px 16px; }
+  .page { max-width: 880px; margin: 0 auto; background: #fff; border-radius: 16px; padding: 30px 34px; box-shadow: 0 2px 12px rgba(0,0,0,.08); }
+  h1 { font-size: 21px; margin-bottom: 4px; }
+  .subtitle { color: #666; font-size: 13.5px; line-height: 1.6; margin-bottom: 18px; }
+  .ceo { background: #2f6fed; color: #fff; border-radius: 12px; padding: 14px 18px; text-align: center; }
+  .ceo b { font-size: 18px; display: block; }
+  .ceo span { font-size: 13px; opacity: .92; }
+  .mgr { background: #eef3fe; border: 2px solid #2f6fed; border-radius: 12px; padding: 12px 18px; text-align: center; margin-top: 12px; }
+  .mgr b { font-size: 16px; display: block; }
+  .mgr span { font-size: 13px; color: #444; }
+  .down { text-align: center; color: #98a0ad; font-size: 16px; padding: 3px 0; }
+  .grid { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+  .card { flex: 1 1 240px; border: 1px solid #d8dce3; border-radius: 12px; padding: 13px 15px; background: #f8f9fb; }
+  .card b { font-size: 15.5px; display: block; margin-bottom: 2px; }
+  .card .who { color: #2f6fed; font-weight: 700; font-size: 13px; display: block; margin-bottom: 6px; }
+  .card .work { font-size: 13.5px; line-height: 1.6; color: #333; }
+  .card .did { font-size: 12.5px; color: #666; line-height: 1.55; display: block; margin-top: 6px; border-top: 1px dashed #d8dce3; padding-top: 6px; }
+  .foot { color: #888; font-size: 12.5px; line-height: 1.7; margin-top: 16px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>GGJUMP AI 팀 조직도</h1>
+  <div class="subtitle">CEO 1명 + 운영매니저(+α) + AI 팀원 5명. 역할은 6개지만 실제 AI 도구는 3개(Muse·ChatGPT·Gemini) — 한 AI가 여러 역할을 맡습니다.</div>
+
+  <div class="ceo"><b>CEO — 홍석원</b><span>지시와 최종 결정만 담당 (무엇을 만들고, 무엇을 버릴지)</span></div>
+  <div class="down">↓ 지시 · 결정</div>
+  <div class="mgr"><b>운영매니저 — Muse</b><span>지시를 각 담당에 배분하고, AI 회의를 열어 결과를 취합·보고. 제작 담당 겸임</span></div>
+  <div class="down">↓ 배분 · 취합</div>
+
+  <div class="grid">
+    <div class="card"><b>조사 담당</b><span class="who">ChatGPT</span><span class="work">시장·경쟁 조사, 가상 고객 인터뷰</span><span class="did">실제로 한 일: 경쟁 3곳(에듀피디·공식 공고·일반 커뮤니티) 조사, 시험 공고와 「경기도바로알기」 전자책의 공식 근거 확인</span></div>
+    <div class="card"><b>기획 담당</b><span class="who">Gemini</span><span class="work">린 캔버스(사업 가정표), 가격·손익 정리</span><span class="did">실제로 한 일: 구독료 490,000P·수기 보상 550,000P·수수료 10% 구조와 손익 3시나리오 제안</span></div>
+    <div class="card"><b>제작 담당</b><span class="who">Muse (운영매니저 겸임)</span><span class="work">제품 화면 제작, 접속 주소 확보</span><span class="did">실제로 한 일: MVP 웹페이지(회원·구독·선물·장부), 대조표, 면접 질문 은행 제작. 접속 주소는 tasy.net/ggjump (배포 예정)</span></div>
+    <div class="card"><b>마케팅 담당</b><span class="who">Gemini (문구) · Muse (제작)</span><span class="work">이름·카피·이미지, 영상 또는 카드뉴스</span><span class="did">실제로 한 일: 이름 GGJUMP 확정, 카피 문안 3종 (리포트에 수록), 카드뉴스 1장 (HTML 파일), 카페 홍보 게시글 문안 준비 (게시 전)</span></div>
+    <div class="card"><b>검증 담당 (필수)</b><span class="who">ChatGPT·Gemini 교차 검증 + Muse 원문 대조</span><span class="work">숫자·사실·법규 확인, 틀린 답 1건 이상 기록</span><span class="did">실제로 한 일: 틀린 답 5건 기록 — 과장 카피 폐기, '특례시 출제 확인'이라는 지어낸 근거 보류, 선물 개명안 기각 등</span></div>
+  </div>
+
+  <div class="foot">팀원을 만든 방법: 팀원은 대화창마다 역할을 지정하는 기본 방식, 운영매니저는 스킬·도구 연결을 쓰는 고급 구성. 도구 난이도는 점수와 무관합니다.</div>
+</div>
+</body>
+</html>

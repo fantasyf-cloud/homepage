@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GGJUMP — 경기도청 전입시험 자료실</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; background: #f4f5f7; color: #1c1e21; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 20px 16px 48px; }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .logo { font-size: 28px; font-weight: 800; color: #2f6fed; letter-spacing: -0.5px; }
+  .tagline { font-size: 14px; color: #555; margin-top: 2px; }
+  .wallet { background: #fff; border: 2px solid #2f6fed; border-radius: 12px; padding: 8px 14px; font-size: 14px; text-align: right; }
+  .wallet b { font-size: 17px; color: #2f6fed; }
+  .wallet .sub { display: block; font-size: 11.5px; color: #888; }
+  .notice { margin-top: 14px; background: #fff7e0; border: 1px solid #ecd27a; border-radius: 10px; padding: 9px 12px; font-size: 12.5px; color: #6b5b12; line-height: 1.5; }
+  .stats { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+  .stat { flex: 1 1 100px; background: #fff; border: 1px solid #d8dce3; border-radius: 10px; padding: 10px; text-align: center; }
+  .stat b { display: block; font-size: 19px; color: #2f6fed; }
+  .stat span { font-size: 12px; color: #666; }
+  section { background: #fff; border: 1px solid #d8dce3; border-radius: 14px; padding: 18px; margin-top: 16px; }
+  h2 { font-size: 17px; margin-bottom: 6px; }
+  .desc { font-size: 13.5px; color: #555; line-height: 1.6; margin-bottom: 12px; }
+  .filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .chip { border: 1px solid #c9cfda; background: #f8f9fb; border-radius: 999px; padding: 6px 12px; font-size: 13px; cursor: pointer; }
+  .chip.on { background: #2f6fed; color: #fff; border-color: #2f6fed; }
+  .search { width: 100%; border: 1px solid #c9cfda; border-radius: 10px; padding: 10px 12px; font-size: 14px; margin-bottom: 12px; }
+  .card { border: 1px solid #e3e6eb; border-radius: 10px; padding: 12px 14px; margin-bottom: 8px; }
+  .card .meta { font-size: 12px; color: #2f6fed; font-weight: 700; margin-bottom: 3px; }
+  .card .title { font-size: 15px; font-weight: 700; }
+  .card .body { font-size: 13.5px; color: #444; line-height: 1.55; margin-top: 4px; }
+  .card .lock { font-size: 12.5px; color: #b07d10; margin-top: 6px; }
+  .btn { display: inline-block; background: #2f6fed; color: #fff; border: none; border-radius: 10px; padding: 11px 18px; font-size: 14.5px; font-weight: 700; cursor: pointer; }
+  .btn:disabled { background: #a9bede; cursor: default; }
+  .btn.ghost { background: #eceff3; color: #1c1e21; }
+  .btn.small { padding: 7px 12px; font-size: 13px; }
+  .price { font-size: 14px; margin: 8px 0 12px; }
+  .price b { color: #2f6fed; }
+  .giftflow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; margin: 10px 0 14px; }
+  .gbox { background: #eef3fe; border: 1px solid #b9cdf5; border-radius: 10px; padding: 8px 12px; text-align: center; }
+  .gbox b { display: block; font-size: 16px; }
+  .gbox span { font-size: 11.5px; color: #555; }
+  .msg { font-size: 13.5px; color: #1a7f37; margin-top: 10px; min-height: 20px; font-weight: 700; }
+  .msg.err { color: #c03527; }
+  .cycle { font-size: 13.5px; line-height: 1.9; color: #333; background: #f8f9fb; border-radius: 10px; padding: 12px 14px; }
+  footer { margin-top: 20px; font-size: 12.5px; color: #888; text-align: center; line-height: 1.7; }
+  .sample-note { font-size: 12px; color: #999; margin-top: 8px; }
+  .form { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+  .form input, .form select { border: 1px solid #c9cfda; border-radius: 10px; padding: 9px 11px; font-size: 14px; }
+  .form input { flex: 1 1 130px; }
+  .form label { font-size: 13px; color: #555; width: 100%; margin-top: 4px; }
+  .ledger { font-size: 13.5px; line-height: 1.8; }
+  .ledger .row { border-bottom: 1px solid #eef0f3; padding: 4px 0; }
+  .fund { background: #eef3fe; border: 1px solid #b9cdf5; border-radius: 10px; padding: 9px 13px; font-size: 14px; margin-bottom: 10px; }
+  .entries { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .entry { display: block; border: 1px solid #e3e6eb; border-radius: 10px; padding: 13px 14px; text-decoration: none; color: #1c1e21; background: #f8f9fb; }
+  .entry:hover { border-color: #2f6fed; background: #eef3fe; }
+  .entry .q { font-size: 15px; font-weight: 700; line-height: 1.45; }
+  .entry .go { display: block; font-size: 12.5px; color: #2f6fed; font-weight: 700; margin-top: 5px; }
+  @media (max-width: 560px) { .entries { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="logo">GGJUMP</div>
+      <div class="tagline">퇴근 후 30분, 내게 맞는 경기도청 전입 합격수기부터.</div>
+    </div>
+    <div class="wallet" id="walletBox">내 지갑 <b>로그인 필요</b><span class="sub">회원가입하면 체험 포인트 500,000P 지급 · 100P = 1원</span></div>
+  </header>
+
+  <div class="notice">이곳은 개인이 운영하는 비공식 학습자료실입니다. 구독은 수업용 모의 구독이며 실제 결제는 없습니다. GG포인트는 현금으로 충전·환전할 수 없습니다. 이 시연판의 회원 정보는 이 브라우저 안에만 저장됩니다.</div>
+
+  <div class="stats">
+    <div class="stat"><b>2,930건</b><span>아카이브 기록</span></div>
+    <div class="stat"><b>61편</b><span>합격수기</span></div>
+    <div class="stat"><b>290개</b><span>연도별 추출 문항</span></div>
+    <div class="stat"><b>약 2,800명</b><span>출발 커뮤니티 회원</span></div>
+  </div>
+
+  <section>
+    <h2>회원 · 내 지갑</h2>
+    <div id="authArea"></div>
+    <div id="memberArea" style="display:none;">
+      <p class="desc" id="memberInfo"></p>
+      <button class="btn ghost small" id="logoutBtn">로그아웃</button>
+      <button class="btn ghost small" id="resetBtn">시연 데이터 초기화</button>
+    </div>
+    <p class="sample-note">시연용 계정 — 합격선배 (비밀번호 1111, 수기 보상을 받은 합격자) · 준비후배 (비밀번호 1111, 포인트 0인 준비생). 두 계정을 오가며 선물이 실제로 오가는지 확인할 수 있습니다.</p>
+  </section>
+
+  <section>
+    <h2>무엇을 준비하세요?</h2>
+    <p class="desc">지금 막히는 지점부터 골라 보세요. 합격자들이 남긴 기록으로 바로 이어집니다.</p>
+    <div class="entries">
+      <a class="entry" href="compare.html">
+        <span class="q">필기 기준이 헷갈려요 — 책과 지금이 다른 항목</span>
+        <span class="go">「경기도바로알기」 대조표 보기 →</span>
+      </a>
+      <a class="entry" href="baro.html">
+        <span class="q">「경기도바로알기」를 지금 기준으로 통째로 보고 싶어요</span>
+        <span class="go">경기도바로알기 최신판 보기 →</span>
+      </a>
+      <a class="entry" href="study.html">
+        <span class="q">필기, 다들 어떻게 준비했나요?</span>
+        <span class="go">필기 준비 모아보기 →</span>
+      </a>
+      <a class="entry" href="timeline.html">
+        <span class="q">면접 전에 뭘 했는지 궁금해요</span>
+        <span class="go">면접 경험 모아보기 →</span>
+      </a>
+      <a class="entry" href="interview.html">
+        <span class="q">면접에서 뭘 물어보나요?</span>
+        <span class="go">면접 질문 은행 보기 →</span>
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <h2>기록 검색</h2>
+    <p class="desc">연도와 시험 단계를 고르면 맞는 기록만 모입니다. 원본 글과 기본 검색은 무료입니다.</p>
+    <div class="filters" id="yearFilters">
+      <button class="chip on" data-year="all">연도 전체</button>
+      <button class="chip" data-year="2026">2026</button>
+      <button class="chip" data-year="2025">2025</button>
+      <button class="chip" data-year="2024">2024</button>
+    </div>
+    <div class="filters" id="stageFilters">
+      <button class="chip on" data-stage="all">단계 전체</button>
+      <button class="chip" data-stage="필기">필기</button>
+      <button class="chip" data-stage="면접">면접</button>
+    </div>
+    <input class="search" id="keyword" type="text" placeholder="키워드 검색 (예: 논술, 면접, 한자)">
+    <div id="results"></div>
+    <p class="sample-note">※ 아래 카드는 화면 구성 확인용 예시 자료입니다. 실제 서비스에서는 재게시 권한을 확보한 자료만 탑재합니다.</p>
+  </section>
+
+  <section>
+    <h2>연도별 자료집 (148쪽)</h2>
+    <p class="desc">연도별로 정리한 핵심 자료집입니다. 앞부분은 미리보기로 열려 있고, 전체는 구독 후 열립니다.</p>
+    <div class="card">
+      <div class="meta">미리보기 · 1~5쪽</div>
+      <div class="title">자료집 목차와 연도별 출제 경향 요약</div>
+      <div class="body">자주 다뤄진 주제: 면접 1,119회 · 논술 312회 · 한자 206회 · 경기도 바로알기 143회 (아카이브 집계)</div>
+    </div>
+    <div class="card" id="lockedCard">
+      <div class="meta">구독 전용 · 6~148쪽</div>
+      <div class="title" id="lockedTitle">🔒 연도별 핵심 정리 본문</div>
+      <div class="body" id="lockedBody">구독하면 회차별 수기 비교와 자료집 전체를 열람할 수 있습니다.</div>
+    </div>
+    <p class="price">월 구독료 <b>490,000P</b> (4,900원 상당) · 30일 이용</p>
+    <button class="btn" id="subscribeBtn">포인트로 구독하기</button>
+    <div class="msg" id="subMsg"></div>
+  </section>
+
+  <section>
+    <h2>「경기도바로알기」 2014 ↔ 현재 대조표</h2>
+    <p class="desc">시험 공고가 보라고 안내하는 책자는 2014년판이 마지막입니다. 책이 나온 뒤 달라진 내용을, 책 기준과 현재 공식 사실을 나란히 놓고 확인하세요. 출제·채점 기준이 확인되지 않은 항목은 그렇다고 표시합니다.</p>
+    <div style="border:1px solid #d8dce3;border-radius:10px;padding:10px 13px;margin-bottom:8px;font-size:14px;line-height:1.55;">
+      <b>경기도청 소재지</b> — 책 발간 당시: 수원시 팔달구 효원로 (구 청사) → 현재: 수원시 영통구 도청로 30, 광교 신청사 (2022-05-30 업무 개시)<br>
+      <span style="color:#666;font-size:12.5px;">판정: 두 기준 병기 · 채점 기준 미확인 — 연혁 문제와 현재 소재지 문제를 나눠서 보세요</span>
+    </div>
+    <div style="border:1px solid #d8dce3;border-radius:10px;padding:10px 13px;margin-bottom:8px;font-size:14px;line-height:1.55;">
+      <b>도내 특례시</b> — 책 발간 당시: 특례시 제도 없음 → 현재: 4곳 (수원·용인·고양 2022-01-13, 화성 2025-01-01)<br>
+      <span style="color:#666;font-size:12.5px;">판정: 현행 사실 확인 · 출제 근거 미확인 — 특정 회차에 출제됐다는 주장은 후기 원문을 확인하기 전까지 쓰지 않습니다</span>
+    </div>
+    <div style="border:1px solid #d8dce3;border-radius:10px;padding:10px 13px;margin-bottom:8px;font-size:14px;line-height:1.55;">
+      <b>「경기도바로알기(역사문화편)」 2025년 등록본</b> — 개정판이 아닙니다. 2014년판의 역사·문화 부분을 발췌한 것이고, 책의 제1부 '경기도 현황'은 경기도청 홈페이지를 참고하라고 안내돼 있습니다<br>
+      <span style="color:#666;font-size:12.5px;">판정: 최신 현황은 책이 아니라 공식 홈페이지가 기준입니다</span>
+    </div>
+    <button class="btn ghost" onclick="var d=document.getElementById('holdRow'); d.style.display = d.style.display==='block' ? 'none' : 'block';">검증 진행 중(보류) 항목 1건 보기</button>
+    <div id="holdRow" style="display:none;border:1px dashed #c9a227;border-radius:10px;padding:10px 13px;margin-top:8px;font-size:14px;line-height:1.55;background:#fffbe6;">
+      <b>남한산성 세계유산 등재</b> — 책자 전자책 등록은 2014년 3월, 세계유산 등재 결정은 2014년 6월이라 책에 어떤 표현으로 실렸는지 원문 대조 중입니다. 확인 전까지 추정으로 적지 않습니다.
+    </div>
+  </section>
+
+  <section>
+    <h2>후배에게 한 달 구독 선물하기</h2>
+    <p class="desc">채택된 합격수기 1편에 550,000P를 드립니다 (월 최대 3편, 운영자 검토 후 지급). 받은 포인트는 후배에게 선물할 수 있고, 보낼 때 수수료 10%가 다음 수기 보상기금으로 돌아옵니다.</p>
+    <div class="giftflow">
+      <div class="gbox"><b>550,000P</b><span>합격자가 보내면</span></div>
+      <div>→ 수수료 10% (55,000P는 보상기금으로 재적립)</div>
+      <div class="gbox"><b>495,000P</b><span>후배에게 도착</span></div>
+      <div>→ 구독료 490,000P를 채우고 <b>5,000P</b>가 남습니다</div>
+    </div>
+    <div class="form">
+      <label for="giftTo">받는 사람 (다른 회원 선택)</label>
+      <select id="giftTo"></select>
+      <input id="giftAmount" type="number" value="550000" min="1000" step="1000">
+      <button class="btn" id="giftBtn">선물 보내기</button>
+    </div>
+    <div class="msg" id="giftMsg"></div>
+  </section>
+
+  <section>
+    <h2>포인트 장부</h2>
+    <div class="fund">수기 보상기금 잔액: <b id="fundBalance">0P</b> — 선물 수수료 10%가 여기에 쌓여 다음 합격수기 보상에 쓰입니다.</div>
+    <div class="ledger" id="ledgerBox"><p class="desc">아직 선물 기록이 없습니다.</p></div>
+  </section>
+
+  <section>
+    <h2>GGJUMP가 도는 방식</h2>
+    <div class="cycle">
+      준비생이 자료실을 구독한다 → 시험에 합격한다 → 합격수기를 쓰고 포인트를 받는다 → 후배에게 선물한다 → 후배가 그 포인트로 구독한다 → 다시 처음으로.<br>
+      이용 기록이 쌓이면, 퇴직 후 실제 유료 서비스로 바꿀 수 있을지 판단합니다.
+    </div>
+  </section>
+
+  <footer>
+    GGJUMP · tasy.net<br>
+    수업용 모의 구독 · 월 490,000 GG포인트 (4,900원 상당) · 실제 결제 없음
+  </footer>
+</div>
+
+<script>
+  var LS = { users: "ggjump_users", session: "ggjump_session", ledger: "ggjump_ledger", fund: "ggjump_fund" };
+
+  function seed() {
+    var users = {
+      "합격선배": { pw: "1111", role: "합격자", balance: 550000, subscribed: false },
+      "준비후배": { pw: "1111", role: "준비생", balance: 0, subscribed: false }
+    };
+    localStorage.setItem(LS.users, JSON.stringify(users));
+    localStorage.setItem(LS.ledger, JSON.stringify([]));
+    localStorage.setItem(LS.fund, "0");
+    localStorage.removeItem(LS.session);
+  }
+  if (!localStorage.getItem(LS.users)) seed();
+
+  function loadUsers() { return JSON.parse(localStorage.getItem(LS.users)); }
+  function saveUsers(u) { localStorage.setItem(LS.users, JSON.stringify(u)); }
+  function me() { return localStorage.getItem(LS.session); }
+  function fmt(n) { return Number(n).toLocaleString() + "P"; }
+
+  function renderWallet() {
+    var nick = me(), users = loadUsers(), box = document.getElementById("walletBox");
+    if (nick && users[nick]) {
+      box.innerHTML = nick + "님 지갑 <b>" + fmt(users[nick].balance) + "</b><span class='sub'>" + users[nick].role + (users[nick].subscribed ? " · 구독 중" : "") + " · 100P = 1원</span>";
+    } else {
+      box.innerHTML = "내 지갑 <b>로그인 필요</b><span class='sub'>회원가입하면 체험 포인트 500,000P 지급 · 100P = 1원</span>";
+    }
+  }
+
+  function renderAuth() {
+    var nick = me(), users = loadUsers();
+    var auth = document.getElementById("authArea"), member = document.getElementById("memberArea");
+    if (nick && users[nick]) {
+      auth.style.display = "none";
+      member.style.display = "block";
+      document.getElementById("memberInfo").textContent =
+        nick + "님 · " + users[nick].role + " · 잔액 " + fmt(users[nick].balance) + (users[nick].subscribed ? " · 자료집 구독 중" : " · 미구독");
+    } else {
+      auth.style.display = "block";
+      member.style.display = "none";
+      auth.innerHTML =
+        '<div class="form"><input id="loginNick" placeholder="닉네임"><input id="loginPw" type="password" placeholder="비밀번호"><button class="btn" id="loginBtn">로그인</button></div>' +
+        '<div class="form"><input id="signNick" placeholder="새 닉네임"><input id="signPw" type="password" placeholder="새 비밀번호">' +
+        '<select id="signRole"><option value="준비생">준비생</option><option value="합격자">합격자</option></select>' +
+        '<button class="btn ghost" id="signBtn">회원가입 (체험 500,000P 지급)</button></div>' +
+        '<div class="msg" id="authMsg"></div>';
+      document.getElementById("loginBtn").addEventListener("click", function () {
+        var n = document.getElementById("loginNick").value.trim(), p = document.getElementById("loginPw").value;
+        var u = loadUsers();
+        if (u[n] && u[n].pw === p) { localStorage.setItem(LS.session, n); refresh(); }
+        else { var m = document.getElementById("authMsg"); m.textContent = "닉네임이나 비밀번호가 맞지 않습니다."; m.className = "msg err"; }
+      });
+      document.getElementById("signBtn").addEventListener("click", function () {
+        var n = document.getElementById("signNick").value.trim(), p = document.getElementById("signPw").value;
+        var r = document.getElementById("signRole").value, u = loadUsers(), m = document.getElementById("authMsg");
+        if (!n || !p) { m.textContent = "닉네임과 비밀번호를 입력해 주세요."; m.className = "msg err"; return; }
+        if (u[n]) { m.textContent = "이미 있는 닉네임입니다."; m.className = "msg err"; return; }
+        u[n] = { pw: p, role: r, balance: 500000, subscribed: false };
+        saveUsers(u);
+        localStorage.setItem(LS.session, n);
+        refresh();
+      });
+    }
+  }
+
+  var data = [
+    { year: 2026, stage: "면접", title: "2026 제2회 면접 후기 — 발표면접 준비 과정", body: "발표면접은 당일 주제를 받고 30분간 보고서를 쓰는 형식. 사전조사서에서 쓴 경험을 발표와 연결하는 연습이 핵심이었다는 기록. (예시)", free: true },
+    { year: 2026, stage: "필기", title: "2026 제2회 필기 기록 — 논술 주제와 준비 방법", body: "논술은 경기도 주요 시책에서 출제. 도정 자료를 평소에 읽어둔 것이 도움이 됐다는 준비 과정 기록. (예시)", free: true },
+    { year: 2025, stage: "면접", title: "2025 면접 합격수기 — 일주일 준비 일정표", body: "직장을 다니며 면접 직전 일주일을 어떻게 썼는지 요일별로 정리한 수기. (예시)", free: false },
+    { year: 2025, stage: "필기", title: "2025 필기 기록 — 경기도 바로알기와 한자 대비", body: "바로알기 책자와 한자 기출을 어떤 순서로 돌렸는지 정리한 기록. (예시)", free: false },
+    { year: 2024, stage: "면접", title: "2024 합격수기 — 재응시 끝에 합격한 과정", body: "전년도 탈락 원인을 분석하고 준비 방식을 바꾼 과정의 수기. (예시)", free: false },
+    { year: 2024, stage: "필기", title: "2024 필기 기록 — 퇴근 후 30분 공부 루틴", body: "짧은 시간을 쪼개 연도별 기록을 돌려본 루틴 정리. (예시)", free: true }
+  ];
+  var curYear = "all", curStage = "all";
+
+  function isSubscribed() {
+    var nick = me(), users = loadUsers();
+    return !!(nick && users[nick] && users[nick].subscribed);
+  }
+
+  function render() {
+    var kw = document.getElementById("keyword").value.trim();
+    var box = document.getElementById("results");
+    box.innerHTML = "";
+    var shown = 0, sub = isSubscribed();
+    data.forEach(function (d) {
+      if (curYear !== "all" && d.year !== Number(curYear)) return;
+      if (curStage !== "all" && d.stage !== curStage) return;
+      if (kw && (d.title + d.body).indexOf(kw) === -1) return;
+      shown++;
+      var div = document.createElement("div");
+      div.className = "card";
+      var locked = !d.free && !sub;
+      div.innerHTML = '<div class="meta">' + d.year + " · " + d.stage + (d.free ? " · 무료" : " · 구독") + '</div>' +
+        '<div class="title">' + d.title + '</div>' +
+        (locked ? '<div class="lock">🔒 구독 후 본문이 열립니다</div>' : '<div class="body">' + d.body + '</div>');
+      box.appendChild(div);
+    });
+    if (!shown) box.innerHTML = '<p class="desc">조건에 맞는 기록이 없습니다.</p>';
+  }
+
+  function bindFilters(id, attr, setter) {
+    var el = document.getElementById(id);
+    el.addEventListener("click", function (e) {
+      if (e.target.tagName !== "BUTTON") return;
+      el.querySelectorAll(".chip").forEach(function (c) { c.classList.remove("on"); });
+      e.target.classList.add("on");
+      setter(e.target.getAttribute(attr));
+      render();
+    });
+  }
+  bindFilters("yearFilters", "data-year", function (v) { curYear = v; });
+  bindFilters("stageFilters", "data-stage", function (v) { curStage = v; });
+  document.getElementById("keyword").addEventListener("input", render);
+
+  document.getElementById("subscribeBtn").addEventListener("click", function () {
+    var nick = me(), users = loadUsers(), msg = document.getElementById("subMsg");
+    msg.className = "msg";
+    if (!nick) { msg.textContent = "먼저 로그인해 주세요. 회원가입하면 체험 포인트 500,000P가 지급됩니다."; msg.className = "msg err"; return; }
+    if (users[nick].subscribed) { msg.textContent = "이미 구독 중입니다."; return; }
+    if (users[nick].balance < 490000) { msg.textContent = "포인트가 부족합니다. 현재 잔액 " + fmt(users[nick].balance); msg.className = "msg err"; return; }
+    users[nick].balance -= 490000;
+    users[nick].subscribed = true;
+    saveUsers(users);
+    document.getElementById("lockedTitle").textContent = "연도별 핵심 정리 본문 — 열람 가능";
+    document.getElementById("lockedBody").textContent = "구독이 완료되어 자료집 전체와 회차별 수기 비교가 열렸습니다. (시연용 화면)";
+    msg.textContent = "모의 구독 완료 — 490,000P가 차감됐습니다. 실제 결제는 없습니다.";
+    refresh();
+  });
+
+  function renderGiftTargets() {
+    var nick = me(), users = loadUsers(), sel = document.getElementById("giftTo");
+    sel.innerHTML = "";
+    Object.keys(users).forEach(function (n) {
+      if (n === nick) return;
+      var o = document.createElement("option");
+      o.value = n; o.textContent = n + " (" + users[n].role + ", 잔액 " + fmt(users[n].balance) + ")";
+      sel.appendChild(o);
+    });
+    if (!sel.options.length) {
+      var o = document.createElement("option");
+      o.textContent = "받을 회원이 없습니다";
+      sel.appendChild(o);
+    }
+  }
+
+  document.getElementById("giftBtn").addEventListener("click", function () {
+    var nick = me(), users = loadUsers(), msg = document.getElementById("giftMsg");
+    msg.className = "msg";
+    if (!nick) { msg.textContent = "먼저 로그인해 주세요."; msg.className = "msg err"; return; }
+    var to = document.getElementById("giftTo").value;
+    var amount = Number(document.getElementById("giftAmount").value);
+    if (!users[to]) { msg.textContent = "받는 사람을 선택해 주세요."; msg.className = "msg err"; return; }
+    if (!amount || amount < 1000) { msg.textContent = "금액을 1,000P 이상 입력해 주세요."; msg.className = "msg err"; return; }
+    if (users[nick].balance < amount) { msg.textContent = "잔액이 부족합니다. 현재 " + fmt(users[nick].balance); msg.className = "msg err"; return; }
+    var fee = Math.floor(amount * 0.10), arrive = amount - fee;
+    users[nick].balance -= amount;
+    users[to].balance += arrive;
+    saveUsers(users);
+    var fund = Number(localStorage.getItem(LS.fund) || 0) + fee;
+    localStorage.setItem(LS.fund, String(fund));
+    var ledger = JSON.parse(localStorage.getItem(LS.ledger) || "[]");
+    ledger.unshift({ from: nick, to: to, amount: amount, fee: fee, arrive: arrive, when: new Date().toLocaleString("ko-KR") });
+    localStorage.setItem(LS.ledger, JSON.stringify(ledger));
+    msg.textContent = nick + "님 → " + to + "님: " + fmt(amount) + "를 보내 수수료 " + fmt(fee) + "가 보상기금에 쌓이고, " + fmt(arrive) + "가 도착했습니다.";
+    refresh();
+  });
+
+  function renderLedger() {
+    document.getElementById("fundBalance").textContent = fmt(Number(localStorage.getItem(LS.fund) || 0));
+    var ledger = JSON.parse(localStorage.getItem(LS.ledger) || "[]");
+    var box = document.getElementById("ledgerBox");
+    if (!ledger.length) { box.innerHTML = '<p class="desc">아직 선물 기록이 없습니다.</p>'; return; }
+    box.innerHTML = ledger.map(function (r) {
+      return '<div class="row">' + r.when + " · <b>" + r.from + "</b> → <b>" + r.to + "</b> · 보낸 금액 " + fmt(r.amount) + " · 수수료 " + fmt(r.fee) + " · 도착 " + fmt(r.arrive) + "</div>";
+    }).join("");
+  }
+
+  function renderSubState() {
+    if (isSubscribed()) {
+      document.getElementById("lockedTitle").textContent = "연도별 핵심 정리 본문 — 열람 가능";
+      document.getElementById("lockedBody").textContent = "구독이 완료되어 자료집 전체와 회차별 수기 비교가 열렸습니다. (시연용 화면)";
+      var b = document.getElementById("subscribeBtn");
+      b.disabled = true; b.textContent = "구독 중 (30일)";
+    } else {
+      document.getElementById("lockedTitle").textContent = "🔒 연도별 핵심 정리 본문";
+      document.getElementById("lockedBody").textContent = "구독하면 회차별 수기 비교와 자료집 전체를 열람할 수 있습니다.";
+      var b2 = document.getElementById("subscribeBtn");
+      b2.disabled = false; b2.textContent = "포인트로 구독하기";
+    }
+  }
+
+  function refresh() {
+    renderWallet();
+    renderAuth();
+    renderGiftTargets();
+    renderLedger();
+    renderSubState();
+    render();
+  }
+
+  document.getElementById("logoutBtn").addEventListener("click", function () {
+    localStorage.removeItem(LS.session);
+    refresh();
+  });
+  document.getElementById("resetBtn").addEventListener("click", function () {
+    seed();
+    refresh();
+  });
+
+  refresh();
+</script>
+<footer style="max-width:880px;margin:26px auto 10px;padding:16px 20px;background:#fff;border:1px solid #d8dce3;border-radius:12px;font-family:'Malgun Gothic',sans-serif;font-size:13.5px;line-height:2;color:#333">
+  <b>GGJUMP 함께 보기</b><br>
+  <a href="compare.html">「경기도바로알기」 대조표</a> ·
+  <a href="baro.html">경기도바로알기 최신판</a> ·
+  <a href="interview.html">면접 질문 은행 샘플</a> ·
+  <a href="plan.html">한 장 사업계획</a> ·
+  <a href="card.html">카드뉴스</a> ·
+  <a href="org.html">AI 팀 조직도</a> ·
+  <a href="timeline.html">면접 경험 모아보기</a>
+</footer>
+</body>
+</html>
