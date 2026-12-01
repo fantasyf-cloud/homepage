@@ -18,39 +18,70 @@
 </style>
 </head>
 <body>
+<script>document.documentElement.className += " gg-locked";</script>
+<style>
+  html.gg-locked body > *:not(#ggGate) { display: none !important; }
+  #ggGate { position: fixed; inset: 0; z-index: 999999; background: #f2f5fb; display: none; align-items: center; justify-content: center; padding: 20px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", sans-serif; }
+  html.gg-locked #ggGate { display: flex; }
+  #ggGate .gg-card { background: #fff; border: 1px solid #e3e8f2; border-radius: 18px; box-shadow: 0 6px 20px rgba(23,43,99,.08); padding: 34px 28px; text-align: center; max-width: 360px; width: 100%; }
+  #ggGate img { width: min(230px, 60vw); height: auto; }
+  #ggGate p { font-size: 15px; font-weight: 700; color: #171c26; margin: 18px 0 16px; line-height: 1.6; }
+  #ggGate a.gg-btn { display: inline-block; background: linear-gradient(180deg,#3f7bf2,#2f6fed); color: #fff; text-decoration: none; border-radius: 11px; padding: 12px 26px; font-size: 15px; font-weight: 700; }
+</style>
+<div id="ggGate">
+  <div class="gg-card">
+    <img src="logo.png" alt="GG-jump">
+    <p id="ggGateMsg">확인 중입니다…</p>
+    <a id="ggGateBtn" class="gg-btn" href="login.html" style="display:none;">로그인하기</a>
+  </div>
+</div>
 <div class="page">
+  <div data-gg-topback="1" style="margin:2px 0 12px;"><a href="index.html" style="display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid #d7e1f5;border-radius:14px;padding:7px 16px 7px 9px;text-decoration:none;box-shadow:0 2px 8px rgba(23,43,99,.10);"><img src="logo.png" alt="GG-jump" style="height:32px;width:auto;display:block;"><span style="font-size:14.5px;font-weight:800;color:#1d4fb8;">첫 화면</span></a></div>
   <h1>필기 준비 모아보기</h1>
   <div class="subtitle">회원이 남긴 합격수기에서 필기시험 준비 관련 대목만 발췌해 무엇으로 공부했나 · 어떻게 공부했나 · 아쉬웠던 점 세 구간으로 나눈 페이지입니다. 출처는 작성자를 특정할 수 없도록 회차(연도) 단위로만 표시했고, 시·군명·부서명·직렬명 같은 식별 단서는 발췌에서 제외했습니다. 원문에 있는 문장만 그대로 옮겼으며, 원문에 해당 구간 내용이 없는 수기는 건너뛰었습니다.</div>
 
   <h2>1. 무엇으로 공부했나 (교재·자료)</h2>
-  <div class="q"><div class="txt">경기도 바로알기 책 정독 2~3번정도 했구요 카페에 도움을 마니 받아 경기도 바로알기 요약본으로 대충 중요하다고 생각하는거 위주로 외웠습니다</div><div class="src">출처: 2013년 합격수기</div></div>
-  <div class="q"><div class="txt">교재는 &quot;경기도 바로알기&quot;책자로 했습니다.(경기도 내 도서관에 찾아보시면 있을거에요)</div><div class="src">출처: 2014년 합격수기</div></div>
-  <div class="q"><div class="txt">제일 중요한건 &quot;경기도 바로알기&quot; 교재의 많은 정독입니다</div><div class="src">출처: 2014년 합격수기</div></div>
-  <div class="q"><div class="txt">평소에 새올게시판에 있는 보도종합 자료를 꾸준하게 보는 것이 도움이 되었던것 같습니다</div><div class="src">출처: 2017년 합격수기</div></div>
+  <div class="q"><div class="txt">민선8기 경기도 공약실천 계획서 : 분량이 600페이지정도라 저는 시간이 부족하여 추진완료된 사업은 과감히 넘기고 2025년 현재 추진 중인 사업 중심으로 기대효과만 발췌해서 읽었습니다</div><div class="src">출처: 2025년 합격수기</div></div>
+  <div class="q"><div class="txt">일단 경기도 바로알기요약본 , 도지사연설문, 2025년 업무계획, 그리고 홈페이지 (계속 앞에 뜨는 중요한 정책들, 분야별 정책, 도 기본사항) 이렇게 보았습니다</div><div class="src">출처: 2025년 합격수기</div></div>
+  <div class="q"><div class="txt">무엇보다 &lt;경기도 바로 알기&gt;를 기본으로 정리했습니다. 카페에 올라온 요약본과 원본을 비교해가면서 따로 정리하면서 외웠습니다</div><div class="src">출처: 2025년 합격수기</div></div>
+  <div class="q"><div class="txt">경기도청 홈페이지에 있는 도정업무계획을 다운 받아 달달 외우세요</div><div class="src">출처: 2023년 합격수기</div></div>
+  <div class="q"><div class="txt">전체 자료 (약300페이지)를 제본하여 수시로 보시는 걸 추천드립니다</div><div class="src">출처: 2023년 합격수기</div></div>
+  <div class="q"><div class="txt">일단 저는 도청 홈페이지에 올라온 2023년도 업무보고 자료를 다 다운받아서 전부 읽었습니다</div><div class="src">출처: 2023년 합격수기</div></div>
+  <div class="q"><div class="txt">1. 경기도 바로알기 요약본을 우선적으로 다회독 하였습니다. 2. 바로알기 퀴즈왕 문제 다회독 하였습니다. 3. 그 후에 경기도 바로알기 훑어본 것 같습니다</div><div class="src">출처: 2021년 합격수기</div></div>
+  <div class="q"><div class="txt">경기연구원 보고서 최근 2년 이내 자료는 전부 읽어보고, 경기도 민선7기 공약실천계획서도 챙겨 보았습니다</div><div class="src">출처: 2021년 합격수기</div></div>
+  <div class="q"><div class="txt">객관식 및 단답형 문제는 경기도 바로알기 요약본과 예전 자료이지만 경기도 바로알기 퀴즈왕 문제 다회독하면서 과락만 넘기자 하는 마음으로 공부했습니다</div><div class="src">출처: 2021년 합격수기</div></div>
+  <div class="q"><div class="txt">한자는 카페에 있는 정보들을 바탕으로 공무원 윤리헌장에 있는 한자들을 달달 외울만큼 썼고.. 카페에 언급된 한자들(경기,공정,복지.. 등 경기도정과 관련된 한자들) 많이많이 써보았습니다</div><div class="src">출처: 2020년 합격수기</div></div>
+  <div class="q"><div class="txt">카페에 있는 요약본이랑 작년에 합격한 동기에게서 받은 기출문제도 참고해서 공부하니 그래도 어떻게 나올지는 어느정도 감을 잡을 수 있었습니다</div><div class="src">출처: 2019년 합격수기</div></div>
+  <div class="q"><div class="txt">경기도청 홈페이지에서 홍보하거나 보도자료에 자주 올라오는 것 위주로 경기연구원에서 이슈&amp;분석 올려놓은것을 출력하여 보았습니다</div><div class="src">출처: 2019년 합격수기</div></div>
+  <div class="q"><div class="txt">합격자들 사이 전해지는 기출문제와 요약본, 경바알로 준비하고 경바알 3회독하니 어디서 문제가 나올지 알겠더라구요</div><div class="src">출처: 2019년 합격수기</div></div>
+  <div class="q"><div class="txt">경기연구원, 도 홈페이지, 경기도 블로그 등 민선7기 주요 사업에 대한 내용을 찾아보고 많이 읽어 보면서 준비했습니다</div><div class="src">출처: 2019년 합격수기</div></div>
   <div class="q"><div class="txt">또, 해당연도 도정업무계획(PDF파일)의 경기도 현황부분도 챙겨 보시는 게 도움이 될 듯합니다</div><div class="src">출처: 2018년 합격수기</div></div>
   <div class="q"><div class="txt">경기도청 홈페이지의 여러 공지되는 내용들, G-Life, G NEWS등을 평일 일과 중 시간 있을 때나 주말에 훑어보곤 하였습니다</div><div class="src">출처: 2018년 합격수기</div></div>
   <div class="q"><div class="txt">경기도 주요 시책이나 정책사항은 보도자료, 홈피, 경기연구원 자료 등등 찾아 주구장창 눈에 익혔네요</div><div class="src">출처: 2018년 합격수기</div></div>
   <div class="q"><div class="txt">처음에는 경기도 바로알기를 책자를 보며 공부했지만.. 나중에는 카페에 올라온 요약본만 달달 외웠습니다. 요약본만 외워도 나름 커버가 가능한 것 같습니다</div><div class="src">출처: 2018년 합격수기</div></div>
   <div class="q"><div class="txt">틈틈히 경기도 홈페이지 확인도 좋고, 유튜브에서 정책에 대한 영상도 많이 찾아봤는데 이해하는데 도움이 많이 되더라구요</div><div class="src">출처: 2018년 합격수기</div></div>
   <div class="q"><div class="txt">필기는 경기도바로알기 책을 많이 읽고 한자는 공무원 윤리헌장에 나오는 한자들 위주로 외웠습니다</div><div class="src">출처: 2018년 합격수기</div></div>
-  <div class="q"><div class="txt">카페에 있는 요약본이랑 작년에 합격한 동기에게서 받은 기출문제도 참고해서 공부하니 그래도 어떻게 나올지는 어느정도 감을 잡을 수 있었습니다</div><div class="src">출처: 2019년 합격수기</div></div>
-  <div class="q"><div class="txt">경기도청 홈페이지에서 홍보하거나 보도자료에 자주 올라오는 것 위주로 경기연구원에서 이슈&amp;분석 올려놓은것을 출력하여 보았습니다</div><div class="src">출처: 2019년 합격수기</div></div>
-  <div class="q"><div class="txt">합격자들 사이 전해지는 기출문제와 요약본, 경바알로 준비하고 경바알 3회독하니 어디서 문제가 나올지 알겠더라구요</div><div class="src">출처: 2019년 합격수기</div></div>
-  <div class="q"><div class="txt">경기연구원, 도 홈페이지, 경기도 블로그 등 민선7기 주요 사업에 대한 내용을 찾아보고 많이 읽어 보면서 준비했습니다</div><div class="src">출처: 2019년 합격수기</div></div>
-  <div class="q"><div class="txt">한자는 카페에 있는 정보들을 바탕으로 공무원 윤리헌장에 있는 한자들을 달달 외울만큼 썼고.. 카페에 언급된 한자들(경기,공정,복지.. 등 경기도정과 관련된 한자들) 많이많이 써보았습니다</div><div class="src">출처: 2020년 합격수기</div></div>
-  <div class="q"><div class="txt">1. 경기도 바로알기 요약본을 우선적으로 다회독 하였습니다. 2. 바로알기 퀴즈왕 문제 다회독 하였습니다. 3. 그 후에 경기도 바로알기 훑어본 것 같습니다</div><div class="src">출처: 2021년 합격수기</div></div>
-  <div class="q"><div class="txt">경기연구원 보고서 최근 2년 이내 자료는 전부 읽어보고, 경기도 민선7기 공약실천계획서도 챙겨 보았습니다</div><div class="src">출처: 2021년 합격수기</div></div>
-  <div class="q"><div class="txt">객관식 및 단답형 문제는 경기도 바로알기 요약본과 예전 자료이지만 경기도 바로알기 퀴즈왕 문제 다회독하면서 과락만 넘기자 하는 마음으로 공부했습니다</div><div class="src">출처: 2021년 합격수기</div></div>
-  <div class="q"><div class="txt">경기도청 홈페이지에 있는 도정업무계획을 다운 받아 달달 외우세요</div><div class="src">출처: 2023년 합격수기</div></div>
-  <div class="q"><div class="txt">전체 자료 (약300페이지)를 제본하여 수시로 보시는 걸 추천드립니다</div><div class="src">출처: 2023년 합격수기</div></div>
-  <div class="q"><div class="txt">일단 저는 도청 홈페이지에 올라온 2023년도 업무보고 자료를 다 다운받아서 전부 읽었습니다</div><div class="src">출처: 2023년 합격수기</div></div>
-  <div class="q"><div class="txt">민선8기 경기도 공약실천 계획서 : 분량이 600페이지정도라 저는 시간이 부족하여 추진완료된 사업은 과감히 넘기고 2025년 현재 추진 중인 사업 중심으로 기대효과만 발췌해서 읽었습니다</div><div class="src">출처: 2025년 합격수기</div></div>
-  <div class="q"><div class="txt">일단 경기도 바로알기요약본 , 도지사연설문, 2025년 업무계획, 그리고 홈페이지 (계속 앞에 뜨는 중요한 정책들, 분야별 정책, 도 기본사항) 이렇게 보았습니다</div><div class="src">출처: 2025년 합격수기</div></div>
-  <div class="q"><div class="txt">무엇보다 &lt;경기도 바로 알기&gt;를 기본으로 정리했습니다. 카페에 올라온 요약본과 원본을 비교해가면서 따로 정리하면서 외웠습니다</div><div class="src">출처: 2025년 합격수기</div></div>
+  <div class="q"><div class="txt">평소에 새올게시판에 있는 보도종합 자료를 꾸준하게 보는 것이 도움이 되었던것 같습니다</div><div class="src">출처: 2017년 합격수기</div></div>
+  <div class="q"><div class="txt">교재는 &quot;경기도 바로알기&quot;책자로 했습니다.(경기도 내 도서관에 찾아보시면 있을거에요)</div><div class="src">출처: 2014년 합격수기</div></div>
+  <div class="q"><div class="txt">제일 중요한건 &quot;경기도 바로알기&quot; 교재의 많은 정독입니다</div><div class="src">출처: 2014년 합격수기</div></div>
+  <div class="q"><div class="txt">경기도 바로알기 책 정독 2~3번정도 했구요 카페에 도움을 마니 받아 경기도 바로알기 요약본으로 대충 중요하다고 생각하는거 위주로 외웠습니다</div><div class="src">출처: 2013년 합격수기</div></div>
   <h2>2. 어떻게 공부했나 (방법·기간·반복)</h2>
-  <div class="q"><div class="txt">책 구성이 다소 산만하여 5회독 이상은 해야 눈에 들어옴</div><div class="src">출처: 2013년 합격수기</div></div>
-  <div class="q"><div class="txt">기출문제를 중심으로 경기도 현황이라든가 지사님의 공약같은 중요사항을 정리하여 암기하였더니 좋은 결과가 있었습니다</div><div class="src">출처: 2016년 합격수기</div></div>
-  <div class="q"><div class="txt">저는 스스로 정리한 걸 암기하는게 편해서 요약본이 있으나 다시 정리하여 외웠습니다. 요약한 사항은 토씨 하나 안 빼고 다 외웠습니다</div><div class="src">출처: 2016년 합격수기</div></div>
+  <div class="q"><div class="txt">시험 일정이 잡히고 한 달 정도 여유가 있으시다면 1주는 경기도 바로 알기 큰 틀을 잡고 외울 것 정리, 2주~4주는 당해 업무계획과 경기도 바로 알기를 병행해서 틈틈이 공부하는 걸 추천합니다</div><div class="src">출처: 2025년 합격수기</div></div>
+  <div class="q"><div class="txt">요약본을 빠르게 읽고 기본서를 회독하면서 최종적으론 외워야할 것들을 줄여나가면 좋을 것 같습니다</div><div class="src">출처: 2023년 합격수기</div></div>
+  <div class="q"><div class="txt">그래서 저는 모든 주제에 대한 결론을 하나로 통일시켰었습니다... 결론은 좋은기업유치 - 일자리 증가 - 인구증가 - 출산률 증가 - 인구증가 - 일자리 증가 - 출산률 증가 이렇게 계속 이어진다고 생각하여 결론을 마무리 하였습니다</div><div class="src">출처: 2023년 합격수기</div></div>
+  <div class="q"><div class="txt">업데이트 필요한 부분은 별도로 도청 업무보고 자료나 도 지사 공약집에서 따로 추려서 정리하고 공부했습니다</div><div class="src">출처: 2023년 합격수기</div></div>
+  <div class="q"><div class="txt">어느정도 공부가 된 후에는 경바알 요약본에 빈칸을 만들어서 채우는 연습을 했어요</div><div class="src">출처: 2021년 합격수기</div></div>
+  <div class="q"><div class="txt">경기도 바로알기 책자는 3회독 했는데, &quot;경기도의 구석기~철기시대&quot; 등등 중요하지 않다고 판단되는 부분은 과감히 패스했습니다. 대신 기출문제에 나왔던 내용, 요약본에 정리된 내용은 완벽하게 암기하려고 노력했습니다</div><div class="src">출처: 2021년 합격수기</div></div>
+  <div class="q"><div class="txt">요약본은 10회독 정도 경기도 바로알기는 1회독 정도밖에 하지 못했지만 최대한 다독하시면 도움이 될 것 같습니다</div><div class="src">출처: 2021년 합격수기</div></div>
+  <div class="q"><div class="txt">시책 같은 경우는 민선7기 도정목표를 프린트하여 단권화 노트에 붙이고 마인드맵을 그려나가듯이 가지를 그어 해당되는 정책 등을 적어나갔습니다</div><div class="src">출처: 2021년 합격수기</div></div>
+  <div class="q"><div class="txt">주말에는 도서관에서 매일 10시간은 찍으며 공부했습니다. 10회독은 하자는 마음으로 경기도 바로알기 책을 읽고 또 읽었습니다</div><div class="src">출처: 2020년 합격수기</div></div>
+  <div class="q"><div class="txt">요약본으로 먼저 내용을 이해한 다음에 경기도 바로알기 읽는 거 추천드립니다. 처음에 경기도 바로알기 먼저 읽었는데 양도 많고 이해가 잘 안갔습니다. 요약본으로 주요 흐름을 어느정도 이해하고 경기도 바로알기를 읽으니까 훨씬 수월했었습니다</div><div class="src">출처: 2020년 합격수기</div></div>
+  <div class="q"><div class="txt">스터디 그룹은 총 6명으로 구성되서 매일 밤 10시 카톡으로 5문제씩 출제하면 3분 이내에 참석자들이 답을 올리고 다 올리면 출제자가 정답을 올렸어요</div><div class="src">출처: 2019년 합격수기</div></div>
+  <div class="q"><div class="txt">지역화폐를 일단 가장 중심적으로 준비했고 (워낙 화제성이 있었으니) 지역화폐 쓰다보면 소상공인살리기 복지 이런거까지 연계되서 같이 써보기도 하고 각각을 하나의 주제로 삼아서 써보기도 하고 했어요</div><div class="src">출처: 2019년 합격수기</div></div>
+  <div class="q"><div class="txt">그 이슈분석에서 연구원이 분석한 내용을 거의 외우다시피해서 들어갔습니다</div><div class="src">출처: 2019년 합격수기</div></div>
+  <div class="q"><div class="txt">그래서 시간도 없고 요약본 만 계속해서 보고 또보고 쓰고 또 써가면서 머리에 입력시켰습니다</div><div class="src">출처: 2019년 합격수기</div></div>
+  <div class="q"><div class="txt">정보는 경기연구원 자료와 뉴스, 경기도 홈페이지에서 취합해서 6번이상 써본것 같아요</div><div class="src">출처: 2019년 합격수기</div></div>
+  <div class="q"><div class="txt">1회독은 완전 정독하고 2~3회독은 중요하다고 생각하는 부분 위주로 봤습니다. 그리고 나중에는 기존에 수험생들 사이에서 돌아다니는 요약집 + 제가 정리한 요약 내용들만 계속 외웠습니다</div><div class="src">출처: 2019년 합격수기</div></div>
   <div class="q"><div class="txt">저는 경기도청 홈페이지의 보도자료에 있는 내용으로 논술준비 했습니다. 자주 언급되는 기사거리가 어떤 것이 있는지 3~4개월 전 내용들의 제목부터 훑어본 후 키워드를 정해 집중적으로 파고들었습니다</div><div class="src">출처: 2018년 합격수기</div></div>
   <div class="q"><div class="txt">경기도바로알기를 설 연휴 4일에 걸쳐서 1회독 정독을 했습니다. 그리고 필기시험 전날 연가를 내고 12시간 정도에 걸쳐서 중요한 키워드는 형광펜으로 표시하면서 한 번 더 읽었습니다</div><div class="src">출처: 2018년 합격수기</div></div>
   <div class="q"><div class="txt">제본 후 4회독 정도 했습니다. 이후 윤곽이 좀 잡히고 나서 카페의 두 요약본도 함께 읽어보았습니다. 그러고 나서 제 나름의 요약을 하여 정리했습니다</div><div class="src">출처: 2018년 합격수기</div></div>
@@ -59,49 +90,70 @@
   <div class="q"><div class="txt">저는 우선 경기개발연구원 논술자료와 언론보도 사항들을 정리한 후 3페이지 분량으로 워드 정리하고 계속 읽고 쓰고를 반복했습니다</div><div class="src">출처: 2018년 합격수기</div></div>
   <div class="q"><div class="txt">틈틈히 짬을 내어 총 3회독을 하였습니다. 마지막 회독은 지엽적인 부분 위주로 빠르게 정독하고, 요약본도 구해서 단답으로 나올만한 것들은 최대한 암기하였습니다</div><div class="src">출처: 2018년 합격수기</div></div>
   <div class="q"><div class="txt">카톡을 이용하여 분야별로 3문제씩 총 9문제였였나?(기억이..) 암튼 그렇게 서로 문제를 내고 맞추는 형식으로 진행하였고 스터디 덕분에 경바알 요약본을 훑어볼 수 있었습니다</div><div class="src">출처: 2018년 합격수기</div></div>
-  <div class="q"><div class="txt">스터디 그룹은 총 6명으로 구성되서 매일 밤 10시 카톡으로 5문제씩 출제하면 3분 이내에 참석자들이 답을 올리고 다 올리면 출제자가 정답을 올렸어요</div><div class="src">출처: 2019년 합격수기</div></div>
-  <div class="q"><div class="txt">지역화폐를 일단 가장 중심적으로 준비했고 (워낙 화제성이 있었으니) 지역화폐 쓰다보면 소상공인살리기 복지 이런거까지 연계되서 같이 써보기도 하고 각각을 하나의 주제로 삼아서 써보기도 하고 했어요</div><div class="src">출처: 2019년 합격수기</div></div>
-  <div class="q"><div class="txt">그 이슈분석에서 연구원이 분석한 내용을 거의 외우다시피해서 들어갔습니다</div><div class="src">출처: 2019년 합격수기</div></div>
-  <div class="q"><div class="txt">그래서 시간도 없고 요약본 만 계속해서 보고 또보고 쓰고 또 써가면서 머리에 입력시켰습니다</div><div class="src">출처: 2019년 합격수기</div></div>
-  <div class="q"><div class="txt">정보는 경기연구원 자료와 뉴스, 경기도 홈페이지에서 취합해서 6번이상 써본것 같아요</div><div class="src">출처: 2019년 합격수기</div></div>
-  <div class="q"><div class="txt">1회독은 완전 정독하고 2~3회독은 중요하다고 생각하는 부분 위주로 봤습니다. 그리고 나중에는 기존에 수험생들 사이에서 돌아다니는 요약집 + 제가 정리한 요약 내용들만 계속 외웠습니다</div><div class="src">출처: 2019년 합격수기</div></div>
-  <div class="q"><div class="txt">주말에는 도서관에서 매일 10시간은 찍으며 공부했습니다. 10회독은 하자는 마음으로 경기도 바로알기 책을 읽고 또 읽었습니다</div><div class="src">출처: 2020년 합격수기</div></div>
-  <div class="q"><div class="txt">요약본으로 먼저 내용을 이해한 다음에 경기도 바로알기 읽는 거 추천드립니다. 처음에 경기도 바로알기 먼저 읽었는데 양도 많고 이해가 잘 안갔습니다. 요약본으로 주요 흐름을 어느정도 이해하고 경기도 바로알기를 읽으니까 훨씬 수월했었습니다</div><div class="src">출처: 2020년 합격수기</div></div>
-  <div class="q"><div class="txt">어느정도 공부가 된 후에는 경바알 요약본에 빈칸을 만들어서 채우는 연습을 했어요</div><div class="src">출처: 2021년 합격수기</div></div>
-  <div class="q"><div class="txt">경기도 바로알기 책자는 3회독 했는데, &quot;경기도의 구석기~철기시대&quot; 등등 중요하지 않다고 판단되는 부분은 과감히 패스했습니다. 대신 기출문제에 나왔던 내용, 요약본에 정리된 내용은 완벽하게 암기하려고 노력했습니다</div><div class="src">출처: 2021년 합격수기</div></div>
-  <div class="q"><div class="txt">요약본은 10회독 정도 경기도 바로알기는 1회독 정도밖에 하지 못했지만 최대한 다독하시면 도움이 될 것 같습니다</div><div class="src">출처: 2021년 합격수기</div></div>
-  <div class="q"><div class="txt">시책 같은 경우는 민선7기 도정목표를 프린트하여 단권화 노트에 붙이고 마인드맵을 그려나가듯이 가지를 그어 해당되는 정책 등을 적어나갔습니다</div><div class="src">출처: 2021년 합격수기</div></div>
-  <div class="q"><div class="txt">요약본을 빠르게 읽고 기본서를 회독하면서 최종적으론 외워야할 것들을 줄여나가면 좋을 것 같습니다</div><div class="src">출처: 2023년 합격수기</div></div>
-  <div class="q"><div class="txt">그래서 저는 모든 주제에 대한 결론을 하나로 통일시켰었습니다... 결론은 좋은기업유치 - 일자리 증가 - 인구증가 - 출산률 증가 - 인구증가 - 일자리 증가 - 출산률 증가 이렇게 계속 이어진다고 생각하여 결론을 마무리 하였습니다</div><div class="src">출처: 2023년 합격수기</div></div>
-  <div class="q"><div class="txt">업데이트 필요한 부분은 별도로 도청 업무보고 자료나 도 지사 공약집에서 따로 추려서 정리하고 공부했습니다</div><div class="src">출처: 2023년 합격수기</div></div>
-  <div class="q"><div class="txt">시험 일정이 잡히고 한 달 정도 여유가 있으시다면 1주는 경기도 바로 알기 큰 틀을 잡고 외울 것 정리, 2주~4주는 당해 업무계획과 경기도 바로 알기를 병행해서 틈틈이 공부하는 걸 추천합니다</div><div class="src">출처: 2025년 합격수기</div></div>
+  <div class="q"><div class="txt">기출문제를 중심으로 경기도 현황이라든가 지사님의 공약같은 중요사항을 정리하여 암기하였더니 좋은 결과가 있었습니다</div><div class="src">출처: 2016년 합격수기</div></div>
+  <div class="q"><div class="txt">저는 스스로 정리한 걸 암기하는게 편해서 요약본이 있으나 다시 정리하여 외웠습니다. 요약한 사항은 토씨 하나 안 빼고 다 외웠습니다</div><div class="src">출처: 2016년 합격수기</div></div>
+  <div class="q"><div class="txt">책 구성이 다소 산만하여 5회독 이상은 해야 눈에 들어옴</div><div class="src">출처: 2013년 합격수기</div></div>
   <h2>3. 필기에서 아쉬웠던 점 · 조심할 점</h2>
-  <div class="q"><div class="txt">1~2개에 올인하는 방식은 다소 위험하고 두루두루 공부해야함 저는 수도권규제완화, GTX, 무한돌봄, DMZ활용방안을 깊게 팠다가 문제보고 멍~@.@ 다행히 단답형으로 준비한 게 나와서 선방했습니다</div><div class="src">출처: 2013년 합격수기</div></div>
-  <div class="q"><div class="txt">논술도 50% 점수 반영인데.. 제가 객관식 부분만 넘 열공해서 논술을 놓쳤어요</div><div class="src">출처: 2016년 합격수기</div></div>
-  <div class="q"><div class="txt">경기도 규제관련 부분은 세부적인 수치까지는 내용이 너무 많아서, 규제에 대한 큰 흐름만을 주로 보려고 노력했습니다. 실제 시험장에서는 구체적 수치가 나와서 당황스러웠지만 이부분은 패스하고 다른 부분에 대해서 집중해서 풀었습니다</div><div class="src">출처: 2017년 합격수기</div></div>
-  <div class="q"><div class="txt">제가 한자 진짜 못해서 걍 포기했습니다~ㅠㅠ (한자 넘 못해서 이과 갔을정도 입니다..;;) 공무원 관련 문제가 나오기도 하는데 이번에는 진짜 뜬금없는 상식 선의 한자 문제가 나와서리..;;</div><div class="src">출처: 2017년 합격수기</div></div>
+
+  <div class="q"><div class="txt">여기 보면 각 국에서 시행하는 사업들이 다 나와있습니다! ai사업들도 다 적혀져있어서 이걸 미리 알았다면 논술주제를 봤을때 더 풍부하게 적을 수 있었을 거 같습니다</div><div class="src">출처: 2025년 합격수기</div></div>
+  <div class="q"><div class="txt">논술주제는 5개정도 준비해갔는데 제가 준비한 것에서 하나도 나오지않았습니다. 지금 생각하면 AI는 중요한건데 왜 이걸 놓쳤을까 후회했어요</div><div class="src">출처: 2025년 합격수기</div></div>
+  <div class="q"><div class="txt">지극히 개인적인 의견이지만 원서접수하고 하루 이틀 뒤 시험 보는게 아니라면 처음부터 요약본 보는 것은 그다지 추천할만 한 방법은 아닌거 같습니다</div><div class="src">출처: 2023년 합격수기</div></div>
+  <div class="q"><div class="txt">경기연구원 보고서 의외에도 경기도청 블로그를 조금 봤더라면 수월했었을 것 같습니다. (두 주제 모두 블로그에서 다루고 있었기 때문입니다)</div><div class="src">출처: 2021년 합격수기</div></div>
+  <div class="q"><div class="txt">문제를 받았을 때는 전혀 공부했던 내용이 아니기에 당황스러워 죽는 줄 알았습니다... 그러나 기본소득, 지역화폐와 우연히 스치듯 봤던 배달특급 기사를 정말,,, 엮고 엮어서 억지로 작성 해 나아갔습니다</div><div class="src">출처: 2021년 합격수기</div></div>
+  <div class="q"><div class="txt">이번시험에서는 수도권정비계획법 상 성장관리권역에 해당하지 않는 지역을 고르는 문제가 나왔는데 저는 너무 지엽적이라고 생각해서 외우지 않았던 부분이라 시험에서 찍었는데 틀렸네요</div><div class="src">출처: 2021년 합격수기</div></div>
+  <div class="q"><div class="txt">직전에 기출된 내용으로 조금 소홀히 대비해도 되지 않을까 고민하였습니다. 그러나 2021년 상반기도 여전히 코로나 시국은 지속되고 큰 이슈가 나오기 힘든 만큼 지난 기출 역시 소홀히 할 수 없다는 생각이 들었고 다행히 그 전략이 이번 시험에 도움이 되었던 것 같습니다</div><div class="src">출처: 2021년 합격수기</div></div>
+  <div class="q"><div class="txt">저는 기본소득과 기본복지는 공부했으나 기본주택은 공부하지 않았었는데 그래도 자치경찰제는 이미 기출되었던 문제라 내용에 대해 잘 모르는 제가 선택하기엔 부담이 되어 기본주택 문제를 선택하고 어떻게든 엮어서 아는 것을 최대한 쓰고자 하였습니다</div><div class="src">출처: 2021년 합격수기</div></div>
+  <div class="q"><div class="txt">지문 중 하나가 DMZ는 군사분계선 남북으로 5km다 였습니다. 5km인지 2km인지 긴가민가.. 생각나지 않는 자신을 원망하며..ㅋㅋ 설마 이 숫자로 꼰건 아니겠지 출제자의 의도를 파악하려..혼자 쌩난리를 치다가 나의 느낌을 믿자, 2km일거야..하고 찍었습니다</div><div class="src">출처: 2020년 합격수기</div></div>
+  <div class="q"><div class="txt">처음에는 관련 자료를 많이 읽고 생각이 머릿속에 대충 정리가 돼서 쓰는 건 일도 아닐거라 생각했는데 막상 써보니 생각하던거랑 직접 써보는 것은 많이 다르더라구요. 많이 써보시길 바래요</div><div class="src">출처: 2019년 합격수기</div></div>
+  <div class="q"><div class="txt">그러나 달달 외운 주제는 안나오고 잠깐 훑은 지역화폐가 논술주제로 나왔습니다. 매우 당황했지만, 일단은 잠깐 훑고 간 지역화폐 내용을 쓰고 + 달달 외운 기본소득과 엮어서 썼습니다</div><div class="src">출처: 2019년 합격수기</div></div>
+  <div class="q"><div class="txt">수정테이프를 사용할 수는 있지만 계속 수정하면서 쓰면 시간도 잡아먹고 답안지도 지저분해지기 때문에 미리 시험지 뒷면이라든지 여백에 연습용으로 가이드라인을 잡고 답안지에 작성하면 좋을것 같습니다</div><div class="src">출처: 2019년 합격수기</div></div>
+  <div class="q"><div class="txt">1회때 지역화폐 문제가 나와서 이번엔 안나올것 같아 대충 보았었는데 2회때도 지역화폐 문제가 나왔다는 것을 확인하고 혹시 몰라 지역화폐도 자세히 봤는데 논술 3개 주제중 하나가 지역화폐가 나와 무난히 쓸수있었고, 큰글씨로 한장반정도 작성하였습니다</div><div class="src">출처: 2019년 합격수기</div></div>
+  <div class="q"><div class="txt">생각 보다 경기도 바로알기 비중이 높지 않았고 현재 시행중인 도정책 문제가 생각보다 많이나왔고 한국사는 솔직히 공부할순없고 기본 알고있는 걸로 풀어야할것 같습니다</div><div class="src">출처: 2019년 합격수기</div></div>
   <div class="q"><div class="txt">연습할 때에는 2페이지 조금 넘었던 것이 시험 시에는 잘 떠오르지 않아 1페이지 절반정도밖에 못 적었습니다. 정책 관련 공부를 많이 해도 막상 적으려하면 정리가 되지 않아 시간이 많이 소요되니, 글의 구성에 대해서도 미리 충분히 생각하신 후에 시험에 응시하시는 것이 좋을 것 같습니다</div><div class="src">출처: 2018년 합격수기</div></div>
   <div class="q"><div class="txt">1개는 아는 건데 긴장한 상황에서 실수로 틀린 것이 뼈아팠고, 다른 하나도 더 침착하게 지문을 읽어봤으면 맞을 수도 있었던 문제인지라 아프더군요</div><div class="src">출처: 2018년 합격수기</div></div>
   <div class="q"><div class="txt">80개정도 사자성어를 매일매일 5번씩 써봤어요. 그치만 하나도 안나왔다는게 함정ㅜㅜ</div><div class="src">출처: 2018년 합격수기</div></div>
   <div class="q"><div class="txt">다 외우지 못할것 같더라구요, 회독수를 늘렸습니다. 단어들 위주로 외웠는데, 시험 보기 문항들이 긴 문장들이어서 당황하긴 했습니다. 객관식이 단어형태로 나올 줄 알았는데, 긴 문장들이 많이 나왔어요</div><div class="src">출처: 2018년 합격수기</div></div>
   <div class="q"><div class="txt">저는 광역버스 준공영제, 광역서울도, 알프스 프로젝트를 준비했는데... 논술시험에 제가 준비한 주제가 전혀 나오지 않았죠</div><div class="src">출처: 2018년 합격수기</div></div>
   <div class="q"><div class="txt">한자는 기초가 없는 상태에서는 공부하자면 끝이 없기에, 경기도, 청렴, 봉사 등 딱 15개 단어만 외워갔는데 외운 것 중엔 하나도 나오지 않았어요</div><div class="src">출처: 2018년 합격수기</div></div>
-  <div class="q"><div class="txt">처음에는 관련 자료를 많이 읽고 생각이 머릿속에 대충 정리가 돼서 쓰는 건 일도 아닐거라 생각했는데 막상 써보니 생각하던거랑 직접 써보는 것은 많이 다르더라구요. 많이 써보시길 바래요</div><div class="src">출처: 2019년 합격수기</div></div>
-  <div class="q"><div class="txt">그러나 달달 외운 주제는 안나오고 잠깐 훑은 지역화폐가 논술주제로 나왔습니다. 매우 당황했지만, 일단은 잠깐 훑고 간 지역화폐 내용을 쓰고 + 달달 외운 기본소득과 엮어서 썼습니다</div><div class="src">출처: 2019년 합격수기</div></div>
-  <div class="q"><div class="txt">수정테이프를 사용할 수는 있지만 계속 수정하면서 쓰면 시간도 잡아먹고 답안지도 지저분해지기 때문에 미리 시험지 뒷면이라든지 여백에 연습용으로 가이드라인을 잡고 답안지에 작성하면 좋을것 같습니다</div><div class="src">출처: 2019년 합격수기</div></div>
-  <div class="q"><div class="txt">1회때 지역화폐 문제가 나와서 이번엔 안나올것 같아 대충 보았었는데 2회때도 지역화폐 문제가 나왔다는 것을 확인하고 혹시 몰라 지역화폐도 자세히 봤는데 논술 3개 주제중 하나가 지역화폐가 나와 무난히 쓸수있었고, 큰글씨로 한장반정도 작성하였습니다</div><div class="src">출처: 2019년 합격수기</div></div>
-  <div class="q"><div class="txt">생각 보다 경기도 바로알기 비중이 높지 않았고 현재 시행중인 도정책 문제가 생각보다 많이나왔고 한국사는 솔직히 공부할순없고 기본 알고있는 걸로 풀어야할것 같습니다</div><div class="src">출처: 2019년 합격수기</div></div>
-  <div class="q"><div class="txt">지문 중 하나가 DMZ는 군사분계선 남북으로 5km다 였습니다. 5km인지 2km인지 긴가민가.. 생각나지 않는 자신을 원망하며..ㅋㅋ 설마 이 숫자로 꼰건 아니겠지 출제자의 의도를 파악하려..혼자 쌩난리를 치다가 나의 느낌을 믿자, 2km일거야..하고 찍었습니다</div><div class="src">출처: 2020년 합격수기</div></div>
-  <div class="q"><div class="txt">경기연구원 보고서 의외에도 경기도청 블로그를 조금 봤더라면 수월했었을 것 같습니다. (두 주제 모두 블로그에서 다루고 있었기 때문입니다)</div><div class="src">출처: 2021년 합격수기</div></div>
-  <div class="q"><div class="txt">문제를 받았을 때는 전혀 공부했던 내용이 아니기에 당황스러워 죽는 줄 알았습니다... 그러나 기본소득, 지역화폐와 우연히 스치듯 봤던 배달특급 기사를 정말,,, 엮고 엮어서 억지로 작성 해 나아갔습니다</div><div class="src">출처: 2021년 합격수기</div></div>
-  <div class="q"><div class="txt">이번시험에서는 수도권정비계획법 상 성장관리권역에 해당하지 않는 지역을 고르는 문제가 나왔는데 저는 너무 지엽적이라고 생각해서 외우지 않았던 부분이라 시험에서 찍었는데 틀렸네요</div><div class="src">출처: 2021년 합격수기</div></div>
-  <div class="q"><div class="txt">직전에 기출된 내용으로 조금 소홀히 대비해도 되지 않을까 고민하였습니다. 그러나 2021년 상반기도 여전히 코로나 시국은 지속되고 큰 이슈가 나오기 힘든 만큼 지난 기출 역시 소홀히 할 수 없다는 생각이 들었고 다행히 그 전략이 이번 시험에 도움이 되었던 것 같습니다</div><div class="src">출처: 2021년 합격수기</div></div>
-  <div class="q"><div class="txt">저는 기본소득과 기본복지는 공부했으나 기본주택은 공부하지 않았었는데 그래도 자치경찰제는 이미 기출되었던 문제라 내용에 대해 잘 모르는 제가 선택하기엔 부담이 되어 기본주택 문제를 선택하고 어떻게든 엮어서 아는 것을 최대한 쓰고자 하였습니다</div><div class="src">출처: 2021년 합격수기</div></div>
-  <div class="q"><div class="txt">지극히 개인적인 의견이지만 원서접수하고 하루 이틀 뒤 시험 보는게 아니라면 처음부터 요약본 보는 것은 그다지 추천할만 한 방법은 아닌거 같습니다</div><div class="src">출처: 2023년 합격수기</div></div>
-  <div class="q"><div class="txt">여기 보면 각 국에서 시행하는 사업들이 다 나와있습니다! ai사업들도 다 적혀져있어서 이걸 미리 알았다면 논술주제를 봤을때 더 풍부하게 적을 수 있었을 거 같습니다</div><div class="src">출처: 2025년 합격수기</div></div>
-  <div class="q"><div class="txt">논술주제는 5개정도 준비해갔는데 제가 준비한 것에서 하나도 나오지않았습니다. 지금 생각하면 AI는 중요한건데 왜 이걸 놓쳤을까 후회했어요</div><div class="src">출처: 2025년 합격수기</div></div>
-
+  <div class="q"><div class="txt">경기도 규제관련 부분은 세부적인 수치까지는 내용이 너무 많아서, 규제에 대한 큰 흐름만을 주로 보려고 노력했습니다. 실제 시험장에서는 구체적 수치가 나와서 당황스러웠지만 이부분은 패스하고 다른 부분에 대해서 집중해서 풀었습니다</div><div class="src">출처: 2017년 합격수기</div></div>
+  <div class="q"><div class="txt">제가 한자 진짜 못해서 걍 포기했습니다~ㅠㅠ (한자 넘 못해서 이과 갔을정도 입니다..;;) 공무원 관련 문제가 나오기도 하는데 이번에는 진짜 뜬금없는 상식 선의 한자 문제가 나와서리..;;</div><div class="src">출처: 2017년 합격수기</div></div>
+  <div class="q"><div class="txt">논술도 50% 점수 반영인데.. 제가 객관식 부분만 넘 열공해서 논술을 놓쳤어요</div><div class="src">출처: 2016년 합격수기</div></div>
+  <div class="q"><div class="txt">1~2개에 올인하는 방식은 다소 위험하고 두루두루 공부해야함 저는 수도권규제완화, GTX, 무한돌봄, DMZ활용방안을 깊게 팠다가 문제보고 멍~@.@ 다행히 단답형으로 준비한 게 나와서 선방했습니다</div><div class="src">출처: 2013년 합격수기</div></div>
   <div class="note"><b>발췌 기준:</b> 카페 아카이브에서 모은 합격수기 61편을 모두 검토해, 필기시험 준비 관련 대목이 실제로 있는 글 43편에서 75건만 발췌했습니다(무엇으로 공부했나 24건 · 어떻게 공부했나 27건 · 아쉬웠던 점 24건). 특정 가능한 경력·직렬·연차 등이 섞여 익명화가 어려운 대목은 통째로 제외했습니다. 합격수기마다 담긴 구간이 달라, 세 구간이 서로 다른 글에서 나온 경우도 있습니다. 여러 사람의 글을 한 사람의 경험처럼 이어 붙이지 않았습니다.</div>
+  <div data-gg-botback="1" style="margin-top:16px;"><a href="index.html" style="display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid #d7e1f5;border-radius:14px;padding:7px 16px 7px 9px;text-decoration:none;box-shadow:0 2px 8px rgba(23,43,99,.10);"><img src="logo.png" alt="GG-jump" style="height:32px;width:auto;display:block;"><span style="font-size:14.5px;font-weight:800;color:#1d4fb8;">첫 화면</span></a></div>
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* GGJUMP 공통 게이트 — 로그인 + 구독 확인 전에는 본문을 숨긴다 (클라이언트 측 화면 잠금) */
+(function () {
+  var msg = document.getElementById("ggGateMsg");
+  var btn = document.getElementById("ggGateBtn");
+  function lock(text, href, label) {
+    if (msg) msg.textContent = text;
+    if (btn) { btn.href = href; btn.textContent = label; btn.style.display = "inline-block"; }
+  }
+  function unlock() {
+    document.documentElement.classList.remove("gg-locked");
+    var g = document.getElementById("ggGate");
+    if (g) g.remove();
+  }
+  if (!window.supabase) { lock("연결을 확인할 수 없습니다. 네트워크를 확인해 주세요.", "login.html", "로그인하기"); return; }
+  var db = supabase.createClient("https://scgfnkmwnrtknrsqnrns.supabase.co", "sb_publishable_aMW8gMl7zgkgtU7-ZCKi1w_7LBqYnaW");
+  (async function () {
+    try {
+      var s = await db.auth.getSession();
+      var user = (s.data && s.data.session) ? s.data.session.user : null;
+      if (!user) { lock("로그인이 필요합니다.", "login.html", "로그인하기"); return; }
+      var res = await db.from("profiles").select("subscribed_until").eq("id", user.id).single();
+      var until = (!res.error && res.data) ? res.data.subscribed_until : null;
+      if (until && new Date(until) > new Date()) { unlock(); }
+      else { lock("구독 후 열립니다.", "index.html", "구독하러 가기"); }
+    } catch (e) {
+      lock("확인 중 문제가 발생했습니다. 다시 시도해 주세요.", "index.html", "메인으로 가기");
+    }
+  })();
+})();
+</script>
 </body>
 </html>

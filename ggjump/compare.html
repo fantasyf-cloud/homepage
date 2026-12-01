@@ -18,43 +18,121 @@
   .b1 { background: #eef3fe; color: #2f6fed; }
   .b2 { background: #e6f4ea; color: #1a7f37; }
   .b3 { background: #f3e8fd; color: #7b2d8b; }
+  h2.sec { font-size: 17px; margin: 22px 0 10px; }
+  .src { font-size: 13px; color: #444; }
+  .b4 { background: #fdf0d5; color: #8a6d00; }
   .hold { background: #fffbe6; border: 1px dashed #c9a227; border-radius: 10px; padding: 13px 15px; font-size: 14px; line-height: 1.65; margin-top: 16px; }
   .foot { color: #888; font-size: 12.5px; line-height: 1.7; margin-top: 16px; }
 </style>
 </head>
 <body>
-<div class="page">
-  <h1>「경기도바로알기」 2014 ↔ 현재 대조표</h1>
-  <div class="subtitle">전입시험 공고가 참고하라고 안내하는 「경기도바로알기」는 2014년판(전자책 등록 2014-03-13, 356쪽)이 마지막입니다. 책이 나온 뒤 달라진 내용을 현재 공식 사실과 나란히 정리했습니다. 시험의 출제·채점 기준이 확인되지 않은 항목은 "미확인"이라고 그대로 표시합니다 — 확인된 사실과 확인 중인 주장을 섞지 않는 것이 이 표의 원칙입니다.</div>
-
-  <table>
-    <tr><th style="width:16%;">항목</th><th style="width:27%;">2014 책자 기준</th><th style="width:29%;">현재 공식 사실</th><th>시험 근거 및 판정</th></tr>
-    <tr>
-      <td><b>경기도청 소재지</b></td>
-      <td>책 발간 당시 경기도청은 수원시 팔달구 효원로 구 청사 (1967년부터 사용)</td>
-      <td>수원시 영통구 도청로 30, 광교 신청사 — 2022-05-30 업무 개시 (경기도청 공식 연혁·보도자료)</td>
-      <td class="judge"><span class="badge b1">두 기준 병기 · 채점 기준 미확인</span><br>연혁을 묻는 문제와 현재 소재지를 묻는 문제를 나눠서 보세요.</td>
-    </tr>
-    <tr>
-      <td><b>도내 특례시</b></td>
-      <td>특례시 제도 자체가 없었음 (책 발간 당시 일반 시·군 체제)</td>
-      <td>4곳 — 수원·용인·고양 (2022-01-13 출범), 화성 (2025-01-01 출범). 전국 5곳 중 4곳이 경기도</td>
-      <td class="judge"><span class="badge b2">현행 사실 확인 · 출제 근거 미확인</span><br>특례시 4곳이라는 사실은 공식 자료로 확인했습니다. 특정 회차 시험에서 출제됐다는 주장은 후기 원문을 확인하기 전까지 쓰지 않습니다.</td>
-    </tr>
-    <tr>
-      <td><b>역사문화편 2025년 등록본</b></td>
-      <td>2025년 1월 경기도 전자책에 등록된 「경기도바로알기(역사문화편)」은 개정판이 아님</td>
-      <td>2014년판 제2부 역사·제3부 문화를 발췌한 것이며, 제1부 '경기도 현황'은 경기도청 홈페이지를 참고하라고 안내돼 있음 (전자책 해당 쪽 안내)</td>
-      <td class="judge"><span class="badge b3">오해 해소</span><br>'2025년 등록'을 '2025년 내용 개정'으로 오해하지 마세요. 최신 현황은 책이 아니라 공식 홈페이지가 기준입니다.</td>
-    </tr>
-  </table>
-
-  <div class="hold"><b>검증 진행 중(보류) — 남한산성 세계유산 등재:</b> 책자 전자책 등록은 2014년 3월인데 세계유산 등재 결정은 2014년 6월이라, 책에 어떤 표현으로 실렸는지 원문 대조 중입니다. 확인 전까지 "등재 추진 중이었을 것" 같은 추정으로 적지 않습니다.</div>
-
-  <div class="foot">
-    검증 상태: 현재 공식 사실은 경기도청 공식 자료와 보도(2026-11-26 확인)로 대조했습니다. 2014년 책 본문의 쪽수·문장 단위 대조는 운영자 최종 검수에서 확정합니다.<br>
-    이 표는 개인이 운영하는 비공식 학습자료이며, 경기도청의 공식 해설이 아닙니다.
+<script>document.documentElement.className += " gg-locked";</script>
+<style>
+  html.gg-locked body > *:not(#ggGate) { display: none !important; }
+  #ggGate { position: fixed; inset: 0; z-index: 999999; background: #f2f5fb; display: none; align-items: center; justify-content: center; padding: 20px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", sans-serif; }
+  html.gg-locked #ggGate { display: flex; }
+  #ggGate .gg-card { background: #fff; border: 1px solid #e3e8f2; border-radius: 18px; box-shadow: 0 6px 20px rgba(23,43,99,.08); padding: 34px 28px; text-align: center; max-width: 360px; width: 100%; }
+  #ggGate img { width: min(230px, 60vw); height: auto; }
+  #ggGate p { font-size: 15px; font-weight: 700; color: #171c26; margin: 18px 0 16px; line-height: 1.6; }
+  #ggGate a.gg-btn { display: inline-block; background: linear-gradient(180deg,#3f7bf2,#2f6fed); color: #fff; text-decoration: none; border-radius: 11px; padding: 12px 26px; font-size: 15px; font-weight: 700; }
+</style>
+<div id="ggGate">
+  <div class="gg-card">
+    <img src="logo.png" alt="GG-jump">
+    <p id="ggGateMsg">확인 중입니다…</p>
+    <a id="ggGateBtn" class="gg-btn" href="login.html" style="display:none;">로그인하기</a>
   </div>
 </div>
+<div class="page">
+  <div data-gg-topback="1" style="margin:2px 0 12px;"><a href="index.html" style="display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid #d7e1f5;border-radius:14px;padding:7px 16px 7px 9px;text-decoration:none;box-shadow:0 2px 8px rgba(23,43,99,.10);"><img src="logo.png" alt="GG-jump" style="height:32px;width:auto;display:block;"><span style="font-size:14.5px;font-weight:800;color:#1d4fb8;">첫 화면</span></a></div>
+  <h1>「경기도바로알기」 2014 ↔ 현재 대조표</h1>
+  <div class="subtitle">전입시험 공고가 참고하라고 안내하는 「경기도바로알기」는 2014년판(전자책 등록 2014-03-13, 356쪽)이 마지막입니다. 책이 나온 뒤 달라진 내용을 전수 점검해, 공식 출처로 확인된 <b>40건</b>을 현재 기준으로 교체했습니다 — 확인되지 않은 항목은 추정으로 채우지 않는 것이 이 표의 원칙입니다.</div>
+
+  <div class="hold"><b>오해 해소 — 역사문화편 2025년 등록본:</b> 2025년 1월 경기도 전자책에 등록된 「경기도바로알기(역사문화편)」은 개정판이 아닙니다. 2014년판 제2부 역사·제3부 문화를 발췌한 것이며, 제1부 '경기도 현황'은 경기도청 홈페이지를 참고하라고 안내돼 있습니다. '2025년 등록'을 '2025년 내용 개정'으로 오해하지 마세요.</div>
+
+  <h2 class="sec">달라진 내용 — 공식 확인 완료 (40건)</h2>
+  <table>
+    <tr><th style="width:16%;">항목</th><th style="width:26%;">2014년판</th><th style="width:36%;">현재 기준</th><th>근거 출처</th></tr>
+    <tr><td><b>행정구역</b></td><td>28시 3군 20구 550읍면동</td><td>28시 3군 <b>24구 574읍면동</b> (37읍 102면 435행정동)</td><td class="src">행정안전부 화성시 일반구 승인(2025.8)</td></tr>
+    <tr><td><b>경기도청 소재지</b></td><td>수원 팔달구 구청사 (1967년부터 사용)</td><td>2022년 5월 수원 영통구 <b>광교 신청사(경기융합타운)</b>로 이전</td><td class="src">경기도청</td></tr>
+    <tr><td><b>화성시 지위·특례시</b></td><td>특례시 제도 자체가 없었음</td><td>수원·용인·고양(2022)에 이어 화성이 2025년 <b>특례시 지정</b> (도내 4번째·전국 5번째), 2026년 2월 일반구 4개(만세·효행·병점·동탄) 출범</td><td class="src">행정안전부·화성시</td></tr>
+    <tr><td><b>도 인구</b></td><td>1,255만명 (2013년말, 전국의 24.1%)</td><td><b>1,378만명</b> (2026년 10월말 주민등록, 전국의 27.0%, 전국 1위)</td><td class="src">행정안전부 주민등록인구현황</td></tr>
+    <tr><td><b>서울·전국 인구</b></td><td>서울 1,039만명, 전국 5,212만명</td><td>서울 <b>927만명</b> (경기보다 451만명 적음), 전국 <b>5,108만명</b></td><td class="src">행정안전부 주민등록인구현황 (2026.10)</td></tr>
+    <tr><td><b>시군별 인구 비중</b></td><td>수원 9.4% &gt; 고양 8.0% &gt; 성남 7.9%</td><td><b>수원 8.6% &gt; 용인 7.9% &gt; 고양 7.7%</b> (성남은 상위 3위 밖으로)</td><td class="src">행정안전부 주민등록인구현황 (2026.10)</td></tr>
+    <tr><td><b>외국인주민 수</b></td><td>31만4천명</td><td><b>84만5,074명</b> (2024.11.1 기준, 전국의 32.7%, 전국 1위)</td><td class="src">행정안전부 「지방자치단체 외국인주민현황」</td></tr>
+    <tr><td><b>공무원 수</b></td><td>도·시군 46,387명 (도 9,802명)</td><td>도·시군 <b>70,492명</b> (도 16,616명, 시군 53,876명)</td><td class="src">경기도청 공무원 현황 (2026.6.30)</td></tr>
+    <tr><td><b>공무원 1인당 주민수</b></td><td>도 일반직 3,596명, 시군 335명</td><td>도 일반직 <b>2,858명</b>, 시군 <b>256명</b></td><td class="src">인구·정원 기준 산출 (2026년)</td></tr>
+    <tr><td><b>면적·광역단체 수</b></td><td>10,172㎢, 17개 시도 중 5번째</td><td><b>10,199㎢, 16개 시도 중 5번째</b> (2026.7 전남광주통합특별시 출범으로 17→16개)</td><td class="src">국토교통부 국토면적 현황</td></tr>
+    <tr><td><b>재정 규모</b></td><td>2014년 도·시군 40조 2,961억원 (도 15조 9,906억원)</td><td><b>2026년 도 본예산 40조 577억원</b> (일반회계 35조 7,244억 + 특별회계 4조 3,333억)</td><td class="src">경기도의회 2026년도 본예산 의결</td></tr>
+    <tr><td><b>재정자립도·자주도</b></td><td>자립도 48.7%, 자주도 51.0%</td><td>자립도 <b>44.40%</b>, 자주도 <b>44.42%</b> (2026년, 산식 개편 후 기준)</td><td class="src">경기도 재정공시</td></tr>
+    <tr><td><b>도의회 의원 수</b></td><td>제9대 128명 (지역 116, 비례 12)</td><td><b>제12대 167명</b> (지역구 146, 비례대표 21), 2026년 7월 개원</td><td class="src">경기도의회</td></tr>
+    <tr><td><b>GRDP</b></td><td>2,226.1억불 (2012년, 전국 20.8%)</td><td><b>651조원</b> (2024년, 전국 25.4%, 전국 1위)</td><td class="src">국가데이터처 2024년 지역소득(잠정)</td></tr>
+    <tr><td><b>경제활동인구·고용률</b></td><td>경제활동인구 617만명, 고용률 60.0% (2013년말)</td><td>경제활동인구 <b>788만명</b>, 고용률 <b>63.2%</b> (2024년 12월)</td><td class="src">통계청 경기도 고용동향</td></tr>
+    <tr><td><b>판교테크노밸리</b></td><td>"2015년까지 조성 계획"</td><td><b>제1판교 2015년 조성 완료</b>, 제2·제3판교 조성 추진 중</td><td class="src">경기도청</td></tr>
+    <tr><td><b>수도권 인구 비중</b></td><td>49.6%</td><td><b>51.2%</b> (2026년 10월 주민등록 기준)</td><td class="src">행정안전부 주민등록인구현황</td></tr>
+    <tr><td><b>국가경쟁력 순위</b></td><td>WEF 평가 148개국 중 25위 (2013년)</td><td><b>IMD 세계경쟁력 평가 2026년 70개국 중 21위</b> (평가기관이 WEF에서 IMD로 변경됨)</td><td class="src">기획재정부 IMD 평가 발표</td></tr>
+    <tr><td><b>경찰서 수</b></td><td>41개</td><td><b>44개소</b> (경기남부 31, 경기북부 13)</td><td class="src">경찰청 통계 (2020년 기준)</td></tr>
+    <tr><td><b>소방 조직</b></td><td>34개 소방서, 소방직 6,397명</td><td><b>36개 소방서</b>, 소방직 <b>11,786명</b></td><td class="src">경기도소방재난본부·경기도청</td></tr>
+    <tr><td><b>도립공원</b></td><td>남한산성·연인산 2곳</td><td>수리산(2009년 지정)이 더해져 <b>3곳</b></td><td class="src">경기도 도립공원 지정 현황</td></tr>
+    <tr><td><b>화성호</b></td><td>"공사 중"</td><td>방조제 <b>2002년 끝막이 완공</b>, 해수유통 중. 화성습지 2018년 EAAFP(철새이동경로 네트워크) 등재</td><td class="src">환경운동연합 화성호 자료·보도</td></tr>
+    <tr><td><b>남한산성</b></td><td>"세계문화유산 잠정목록에 등록"</td><td><b>2014년 6월 유네스코 세계유산 등재</b> (한국의 11번째 세계유산)</td><td class="src">유네스코 세계유산위원회 (2014.6.22)</td></tr>
+    <tr><td><b>국가유산 체제·명칭</b></td><td>'문화재' 명칭 (문화재청)</td><td>2024년 <b>국가유산청 개편, '문화재'→'국가유산'</b> — 유형문화재→유형유산, 중요무형문화재→국가무형유산</td><td class="src">국가유산청 (2024.5.17 개편)</td></tr>
+    <tr><td><b>평택농악</b></td><td>"국가중요무형문화재"</td><td><b>국가무형유산 제11-2호</b>. 농악은 2014년 유네스코 인류무형유산 등재</td><td class="src">국가유산청·유네스코 (2014.11.27)</td></tr>
+    <tr><td><b>국가유산 총괄 건수</b></td><td>929점 (국가지정 300, 도지정 629)</td><td><b>총 1,161건</b> (국가지정 350, 도지정 811)</td><td class="src">국가유산청 「통계로 보는 국가유산」 (2024.8.31 기준)</td></tr>
+    <tr><td><b>국보·보물 건수</b></td><td>국보 11점, 보물 145점</td><td>국보 <b>13점</b>, 보물 <b>201점</b> (사적 70, 명승 6, 천연기념물 22)</td><td class="src">국가유산청 「통계로 보는 국가유산」 (2024.8.31 기준)</td></tr>
+    <tr><td><b>무형유산 건수</b></td><td>국가무형유산 도내 10건, 도지정 무형유산 43건</td><td>국가무형·국가민속 경기도 합계 <b>38건</b>, 도지정 무형유산 <b>71종목</b> (도지정: 유형 346, 기념물 187, 민속 14, 자료 193)</td><td class="src">국가유산청 「통계로 보는 국가유산」 (2024.8.31 기준)</td></tr>
+    <tr><td><b>출장소 수</b></td><td>6개</td><td><b>5개</b> — 도 출장소 1곳(경기경제자유구역청), 시·군 출장소 2곳(평택 송탄·안중), 읍·면 출장소 2곳(남양주 동부·남부). 화성 동부·동탄출장소는 2026년 구청 출범으로 폐지</td><td class="src">경기도청 「행정구역 현황」 (2026.7.1 기준)</td></tr>
+    <tr><td><b>외국인 국적별 순위</b></td><td>중국 &gt; 베트남 &gt; 타이 &gt; 필리핀</td><td><b>중국(한국계 포함) &gt; 베트남 &gt; 우즈베키스탄 &gt; 미국 &gt; 캄보디아 &gt; 필리핀 &gt; 네팔 &gt; 타이</b></td><td class="src">경기도청 「외국인주민 현황」 (법무부 통계)</td></tr>
+    <tr><td><b>군사시설보호구역 비율</b></td><td>23.2%</td><td><b>22%</b> (2,251㎢)</td><td class="src">경기도 「2023 경기도 규제지도」</td></tr>
+    <tr><td><b>팔당상수원특별대책지역 비율</b></td><td>21.6%</td><td><b>20.6%</b> (2,096㎢)</td><td class="src">환경부 「팔당·대청호 상수원 수질보전 특별대책지역 환경자료」 (2023.12.31 기준)</td></tr>
+    <tr><td><b>개발제한구역 비율·지정 시군·전국 비중</b></td><td>11.6%, 21개 시군, 전국 30.6%</td><td><b>11%</b> (1,126㎢), <b>21개 시·군</b> 지정, 전국 개발제한구역의 <b>약 31%</b></td><td class="src">경기도 공간전략과 업무자료 (2025.10.17 기준), 전국 면적은 국토교통부 토지이용현황 (2024.8)</td></tr>
+    <tr><td><b>도·시군 합계 예산, 시군별 최고·최저</b></td><td>합계 40조 2,961억, 성남 최고 2조 2,310억, 과천 최저 1,942억</td><td>합계 <b>93조 8,078억원</b> (도 40조 577억 + 시군 53조 7,501억), 최고 <b>성남시 3조 9,408억원</b>, 최저 <b>가평군 5,899억원</b> (2026년 본예산)</td><td class="src">경기도청 「2026년 경기도 예산」·시군 본예산 확정 발표</td></tr>
+    <tr><td><b>사회복지 예산 비중</b></td><td>34.6%</td><td><b>47.1%</b> (사회복지 18조 8,883억원, 도 총예산 40조 577억원 중, 2026년 본예산)</td><td class="src">경기도청 「2026년 경기도 예산」</td></tr>
+    <tr><td><b>사업체 수·전국 비중</b></td><td>72만개, 20.8%</td><td><b>1,604,724개, 전국의 25.2%</b> (종사자 6,269,495명)</td><td class="src">국가데이터처 「전국사업체조사」 (2024.12.31 기준)</td></tr>
+    <tr><td><b>주요 수출품목 비중</b></td><td>45.9% (반도체·무선통신기기·자동차·평판디스플레이 4개 품목 합산)</td><td>반도체 한 품목이 <b>62.4%</b> (2026년 1~7월) — 품목 구성이 바뀌어 반도체 단독 비중이 2014년 4개 품목 합산보다 커짐</td><td class="src">관세청 보도자료 (2026.8.28)</td></tr>
+    <tr><td><b>젖소 사육두수 비중</b></td><td>젖소 39% (1위)</td><td><b>152,757두, 전국의 40.8%, 전국 1위</b></td><td class="src">국가데이터처·축산물품질평가원 「가축동향조사」 (2025.12.1 기준)</td></tr>
+    <tr><td><b>119안전센터 수</b></td><td>162개</td><td><b>207개</b> (36개 소방서 산하)</td><td class="src">경기도소방재난본부 발표 (2025.12, 경기도청 열린도지사실·경기뉴스광장)</td></tr>
+    <tr><td><b>주한미군 공여지·반환구역 수</b></td><td>공여지 51개소, 반환구역 34개소</td><td>공여구역 <b>51개소 (211㎢)</b>, 반환 대상 <b>34개소 (173㎢)</b> — 총괄 개소 수는 2014년판과 동일</td><td class="src">경기도청 「주한미군 공여구역 현황」</td></tr>
+  </table>
+
+  <div class="foot">
+    검증 상태: 위 40건은 공식 출처(행정안전부·경기도청·국가데이터처·국가유산청 등)로 대조해 확정한 내용입니다 — 확인되지 않은 항목은 추정으로 채우지 않는 것이 이 표의 원칙입니다.<br>
+    이 표는 개인이 운영하는 비공식 학습자료이며, 경기도청의 공식 해설이 아닙니다.
+  </div>
+  <div data-gg-botback="1" style="margin-top:16px;"><a href="index.html" style="display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid #d7e1f5;border-radius:14px;padding:7px 16px 7px 9px;text-decoration:none;box-shadow:0 2px 8px rgba(23,43,99,.10);"><img src="logo.png" alt="GG-jump" style="height:32px;width:auto;display:block;"><span style="font-size:14.5px;font-weight:800;color:#1d4fb8;">첫 화면</span></a></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* GGJUMP 공통 게이트 — 로그인 + 구독 확인 전에는 본문을 숨긴다 (클라이언트 측 화면 잠금) */
+(function () {
+  var msg = document.getElementById("ggGateMsg");
+  var btn = document.getElementById("ggGateBtn");
+  function lock(text, href, label) {
+    if (msg) msg.textContent = text;
+    if (btn) { btn.href = href; btn.textContent = label; btn.style.display = "inline-block"; }
+  }
+  function unlock() {
+    document.documentElement.classList.remove("gg-locked");
+    var g = document.getElementById("ggGate");
+    if (g) g.remove();
+  }
+  if (!window.supabase) { lock("연결을 확인할 수 없습니다. 네트워크를 확인해 주세요.", "login.html", "로그인하기"); return; }
+  var db = supabase.createClient("https://scgfnkmwnrtknrsqnrns.supabase.co", "sb_publishable_aMW8gMl7zgkgtU7-ZCKi1w_7LBqYnaW");
+  (async function () {
+    try {
+      var s = await db.auth.getSession();
+      var user = (s.data && s.data.session) ? s.data.session.user : null;
+      if (!user) { lock("로그인이 필요합니다.", "login.html", "로그인하기"); return; }
+      var res = await db.from("profiles").select("subscribed_until").eq("id", user.id).single();
+      var until = (!res.error && res.data) ? res.data.subscribed_until : null;
+      if (until && new Date(until) > new Date()) { unlock(); }
+      else { lock("구독 후 열립니다.", "index.html", "구독하러 가기"); }
+    } catch (e) {
+      lock("확인 중 문제가 발생했습니다. 다시 시도해 주세요.", "index.html", "메인으로 가기");
+    }
+  })();
+})();
+</script>
 </body>
 </html>

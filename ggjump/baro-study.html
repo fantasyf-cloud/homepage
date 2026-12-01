@@ -60,16 +60,34 @@
   #progText { font-size: 13.5px; font-weight: 700; color: #174ea6; margin-bottom: 5px; }
   .progress-bar { height: 10px; background: #e3e6eb; border-radius: 999px; overflow: hidden; }
   #progBar { height: 100%; width: 0%; background: #2f6fed; border-radius: 999px; transition: width .25s ease; }
-  .blank { background: #1c1e21; color: transparent; border-radius: 3px; padding: 0 3px; cursor: pointer; user-select: none; -webkit-user-select: none; }
+  .blank { background: #1c1e21; color: transparent; border-radius: 3px; padding: 0 3px; margin: 0 2px; cursor: pointer; user-select: none; -webkit-user-select: none; }
   .blank.revealed { background: #ffe58a; color: inherit; }
   #blankToggle.on { background: #2f6fed; color: #fff; border-color: #2f6fed; }
 </style>
 </head>
 <body>
+<script>document.documentElement.className += " gg-locked";</script>
+<style>
+  html.gg-locked body > *:not(#ggGate) { display: none !important; }
+  #ggGate { position: fixed; inset: 0; z-index: 999999; background: #f2f5fb; display: none; align-items: center; justify-content: center; padding: 20px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", sans-serif; }
+  html.gg-locked #ggGate { display: flex; }
+  #ggGate .gg-card { background: #fff; border: 1px solid #e3e8f2; border-radius: 18px; box-shadow: 0 6px 20px rgba(23,43,99,.08); padding: 34px 28px; text-align: center; max-width: 360px; width: 100%; }
+  #ggGate img { width: min(230px, 60vw); height: auto; }
+  #ggGate p { font-size: 15px; font-weight: 700; color: #171c26; margin: 18px 0 16px; line-height: 1.6; }
+  #ggGate a.gg-btn { display: inline-block; background: linear-gradient(180deg,#3f7bf2,#2f6fed); color: #fff; text-decoration: none; border-radius: 11px; padding: 12px 26px; font-size: 15px; font-weight: 700; }
+</style>
+<div id="ggGate">
+  <div class="gg-card">
+    <img src="logo.png" alt="GG-jump">
+    <p id="ggGateMsg">확인 중입니다…</p>
+    <a id="ggGateBtn" class="gg-btn" href="login.html" style="display:none;">로그인하기</a>
+  </div>
+</div>
 <div class="page">
+  <div data-gg-topback="1" style="margin:2px 0 12px;"><a href="index.html" style="display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid #d7e1f5;border-radius:14px;padding:7px 16px 7px 9px;text-decoration:none;box-shadow:0 2px 8px rgba(23,43,99,.10);"><img src="logo.png" alt="GG-jump" style="height:32px;width:auto;display:block;"><span style="font-size:14.5px;font-weight:800;color:#1d4fb8;">첫 화면</span></a></div>
 <h1>경기도바로알기 최신판 — 공부용</h1>
 <div class="subtitle">읽기용 페이지와 내용은 같습니다. 빈칸 가리기 모드를 켜면 본문의 숫자와 연도가 가려져서, 눌러서 확인하며 외울 수 있습니다. 장마다 "외웠음"을 체크하면 위에 진행률이 쌓입니다.</div>
-<div style="margin-top:8px; font-size:13px;"><a href="baro.html" style="color:#2f6fed; font-weight:700; text-decoration:none;">읽기용 페이지</a> · <a href="baro.pdf" style="color:#2f6fed; font-weight:700; text-decoration:none;">출력용 PDF 내려받기</a><span style="color:#888;"> (이 페이지는 빈칸 가리기·암기 점검용 공부 페이지입니다)</span></div>
+<div style="margin-top:8px; font-size:13px;"><a href="baro.html" style="color:#2f6fed; font-weight:700; text-decoration:none;">읽기용 페이지</a><span style="color:#888;"> (이 페이지는 빈칸 가리기·암기 점검용 공부 페이지입니다)</span></div><div style="margin:12px 0 4px;"><a href="baro.pdf" download style="display:inline-flex;align-items:center;gap:9px;background:linear-gradient(180deg,#3f7bf2,#2f6fed);color:#fff;font-size:15.5px;font-weight:800;padding:13px 24px;border-radius:12px;text-decoration:none;box-shadow:0 6px 16px rgba(47,111,237,.32);"><span style="font-size:18px;line-height:1;">⬇</span>출력용 PDF 내려받기</a></div>
 <div class="toolbar">
 <div class="row">
 <input id="searchBox" placeholder="본문 키워드 검색 (예: 특례시, 남한산성, 재정자립도)" type="text"/>
@@ -132,7 +150,7 @@
 <p class="tx">2022년 도청이 수원시 팔달구 구청사에서 영통구 광교 신청사(경기융합타운)로 이전</p>
 <p class="tx">2025년 화성시가 특례시로 지정(수원·용인·고양에 이어 도내 4번째, 전국 5번째)</p>
 <p class="tx">2026년 화성시에 일반구 4개(만세구, 효행구, 병점구, 동탄구) 출범</p>
-<p class="tx">2026년 현재 28시 3군 24구 574읍면동(37읍 102면 435행정동)</p>
+<p class="tx">2026년 현재 28시 3군 24구 574읍면동(37읍 102면 435행정동), 출장소 5개(2026년 7월 기준)</p>
 <p class="tx">*경기도읍지 변천 : 수원 → 경성부(1910년 이전) → 수원(1967년 이전) → 수원 광교(2022년~)</p>
 <p class="tx">*도농복합시 : 1994년 정부가 지방화, 세계화, 정보화 시대를 맞이하여 지방자치법 개정과 함께 도농복합형태의 설치에 관한 법률을 제정 공포, 생활권과 행정구역을 일치, 한 뿌리였던 시군을 통합, 지역갈등 해소와 주민간의 단결력과 일체감 증진, 그동안 행정구역의 이원화로 인한 비능률 최소화하는데 그 의의가 있다. (경기도 12개)</p>
 <h3 class="tx">3. 북한내 경기도행정구역 변천</h3>
@@ -190,7 +208,7 @@
 <p class="tx">최대면적 양평, 최소면적 구리</p>
 <p class="tx">수도권 정비구역 100%</p>
 <p class="tx">경계 : 동쪽 양평 청운면 도원리, 서쪽 안산 단원 풍도, 남쪽 안성 서운면 청룡리, 북쪽 연천 신서면 도밀리</p>
-<div class="tblwrap"><table class="dtable"><tr><th>전국대비%</th><th>면적</th><th>인구</th></tr><tr><td>수도권</td><td class="num">11.8</td><td class="num">49.6</td></tr><tr><td>경기</td><td class="num">10.2</td><td class="num">24.1</td></tr></table></div><p class="tnote">※ 표의 인구 비중은 2014년판 수치이다. 현재(2026년 10월 주민등록인구 기준) 수도권 인구 비중은 51.2%, 경기도의 전국 인구 비중은 27.0%이다.</p>
+<div class="tblwrap"><table class="dtable"><tr><th>전국대비%</th><th>면적</th><th>인구</th></tr><tr><td>수도권</td><td class="num">11.8</td><td class="num">51.2</td></tr><tr><td>경기</td><td class="num">10.2</td><td class="num">27.0</td></tr></table></div>
 <h3 class="tx">3. 재정 규모</h3>
 <p class="tx">2026년 도 본예산 40조 577억 원(일반회계 35조 7,244억원, 특별회계 4조 3,333억원)</p>
 <p class="tx">도 재정자립도 : 44.4%</p>
@@ -219,11 +237,11 @@
 <p class="tx">우리나라 경제성장을 이끌어 온 견인차</p>
 <p class="tx">경제활동인구 788만명(2024년 12월 기준)</p>
 <p class="tx">경기도지역내총생산(GRDP) 651조원(2024년 기준) 전국 25.4%, 전국 1위</p>
-<p class="tx">주요수출품목 : 반도체, 무선통신기기, 자동차, 평판디스플레이</p>
+<p class="tx">주요수출품목 : 반도체, 자동차, 평판디스플레이 등 — 최대 품목인 반도체가 경기도 수출의 62.4%를 차지(2026년 1~7월 기준)</p>
 <p class="tx">고용률 63.2%(2024년 12월 기준)</p>
 <p class="tx">광교테크노밸리 조성, 제1판교테크노밸리 2015년 조성 완료(제2·제3판교테크노밸리 조성 추진 중)</p>
 <p class="tx">2009년부터 기술닥터 사업을 통해 중소기업의 기술경쟁력 확보</p>
-<p class="tx">농업 위상 : 고품질 벼 재배, 젖소 사육</p>
+<p class="tx">농업 위상 : 고품질 벼 재배, 젖소 사육두수 전국 1위(전국 비중 40.8%, 2025년 12월 기준)</p>
 <p class="tx">전 세계 이코노미스트들이 주목하는 매력적 투자처 전통과 첨단이 융합된 산업인프라, 평택항 : 동북아시아 물류 허브, 환황해권의 중심항만으로 부상</p>
 </div>
 </div>
@@ -283,7 +301,7 @@
 <p class="tx">③총액인건비제에 맞춰 무기계약직 등이 할 수 있는 일을 적극 발굴 업무 난이도에 따라 적정한 정원 재배치 - 작고 강한 조직</p>
 <p class="tx">④실질적인 자치 조직권 확보 위해 부단체장의 정수와 직급기준을 제외하고는 자치단체가 자율적으로 조직을 운영 책임 질 수 있도록 제도 개선으로 책임행정 구현과 지방자치 발전 기여</p>
 <p class="tx">*경찰서 44개소 (경기남부 31개소, 경기북부 13개소)</p>
-<p class="tx">*36개 소방서, 소방직 11,786명, 소방예산 99%를 도 예산으로 부담, 소방재원에 대한 국가 부담비율을 높여야 함, 중앙정부차원에서 국고보조금을 지원하고 관련 법령 제.개정이 시급함</p>
+<p class="tx">*36개 소방서, 119안전센터 207개, 소방직 11,786명, 소방예산 99%를 도 예산으로 부담, 소방재원에 대한 국가 부담비율을 높여야 함, 중앙정부차원에서 국고보조금을 지원하고 관련 법령 제.개정이 시급함</p>
 <h3 class="tx">4. 서울 주변지역과 접경지역으로서 경기도</h3>
 <p class="tx">○ 서울 주변지역 현황 : 서울의 흡인력으로 경기도에 설치되지 못하고 있는 시설이 많으며, 기업과 대학 신증설등과 각종 규제에 묶여 있고,</p>
 <p class="tx">북한과 대치하고 있는 접경지역으로 군사격장 훈련장, 군부대등이 밀집</p>
@@ -301,7 +319,7 @@
 <p class="tx">인구집중관련 서울을 중심으로 과밀지역 도시만 국한됨에도 경기도 전역을 과밀지역으로 규제. 국가균형발전관련 전국을 수도권, 비수도권 이분법 구분하고 수도권은 모두 잘살고 규제가 필요한 곳으로 접근</p>
 <p class="tx">수도권 정비계획법이 시행 된 지 30년이 경과되었으나, 여건변화에 대한 고려 없이 수도권 범위를 획일적으로 관리, 정책이 현실을 뒷받침하지 못하고 있음. 특히 접경지역이나 팔당특별대책지역을 중심으로 한 경기 동부 자연보전권역은 생활여건이 전국 평균 수준에도 못 미침</p>
 <p class="tx">획일적인 수도권 규제로 주민 일상생활에 엄청난 고통과 국가적 막대한 손실 초래</p>
-<div class="tblwrap"><table class="dtable"><tr><th>※수도권 낙후지역 실상</th></tr><tr><td>최근 10여년간 지역경제 침체로 낙후도 심화 재정자립도(’14년 전국 평균 45%) : 동두천 17.3%, 연천 19.2%, 가평 18.5% 자연보전권역 내 공장 98.5%가 개별입지로 난립</td></tr></table></div><p class="tnote">※ 표 안의 재정자립도 등은 2014년 당시 수치이다. (참고: 2026년 경기도 재정자립도 44.4%)</p>
+<div class="tblwrap"><table class="dtable"><tr><th>※수도권 낙후지역 실상</th></tr><tr><td>최근 10여년간 지역경제 침체로 낙후도 심화. 참고로 2026년 경기도 전체의 재정자립도는 44.4%이다</td></tr></table></div>
 <p class="tx">○ 글로벌경제와 수도권 정책 - 수도권 정책평가와 국가경쟁력 약화 수도권을 규제하면 공장 학교 등 시설이 지방으로 분산되어 균형발전이 이루어질      것이라는 가정에서 출발했으나 오히려 지방이 아닌 해외로 발길을 돌림 국가경쟁력 평가(IMD 세계경쟁력 평가)에서 2026년 70개국 중 21위(2025년 27위). 규제개선이 가장 시급한 과제임을 시사 ‘수도권대 지방’ 이 아니라 세계의 대도시간 경쟁 - 선진국의 수도권 정책 전환 사례 : 영국, 일본, 프랑스</p>
 <p class="tx">○ 경기도 수도권 중첩 규제 - 크게 4종류</p>
 <p class="tx">수도권에 주어지는 대표적인 규제로 수도권정비계획법 규제, 개발제한구역 규제, 군사시설보호구역 규제, 한강수계 규제가 있음.</p>
@@ -621,10 +639,10 @@
 <p class="tx">연천전곡리 구석기 유적의 발굴을 계기로 한탄강 유역의 구석기 유적등 경기 북부일대에 유적이 발견되고 유물이 출토되어 구석기 시대부터 사람이 거주했음을 알게 해줌</p>
 <p class="tx">우리나라에서 가장 오래된 농경문화 기원지 중 하나로 한강유역에서 신석기시대 주거지와 곡식 낟알이 발견 농경문화가 이루어졌고, 취락도 발달</p>
 <p class="tx">*경기도 국가유산 현황</p>
-<p class="tx">(2024년 문화재청이 국가유산청으로 개편되고 '문화재' 명칭이 '국가유산'으로 전환됨)</p>
-<div class="tblwrap"><table class="dtable"><tr><th>구분</th><th>국보</th><th>보물</th><th>사적</th><th>명승</th><th>천연 기념물</th><th>중요무형문화재</th><th>중요민속 문화재</th><th>계</th></tr><tr><td>국가지정</td><td class="num">11</td><td class="num">145</td><td class="num">64</td><td class="num">1</td><td class="num">18</td><td class="num">8</td><td class="num">20</td><td class="num">300</td></tr></table></div><p class="tnote">※ 건수는 2014년판 기준이며, 현재 총괄 건수는 확인 중이다. 2024년부터 '문화재' 명칭은 '국가유산'으로 바뀌었다.</p>
+<p class="tx">(2024년 문화재청이 국가유산청으로 개편되고 '문화재' 명칭이 '국가유산'으로 전환됨. 아래 건수는 국가유산청 통계 2024년 8월말 기준)</p>
+<div class="tblwrap"><table class="dtable"><tr><th>구분</th><th>국보</th><th>보물</th><th>사적</th><th>명승</th><th>천연기념물</th><th>국가무형·국가민속</th><th>계</th></tr><tr><td>국가지정</td><td class="num">13</td><td class="num">201</td><td class="num">70</td><td class="num">6</td><td class="num">22</td><td class="num">38</td><td class="num">350</td></tr></table></div>
 <p class="tx">- 국보 : 고달사지 부도, 용주사 범종 등 - 보물 : 신륵사 조사당, 안중근의사 유묵 등</p>
-<div class="tblwrap"><table class="dtable"><tr><th>구분</th><th>유형문화재</th><th>무형문화재</th><th>기념물</th><th>민속문화재</th><th>문화재자료</th><th>계</th></tr><tr><td>도지정</td><td class="num">231</td><td class="num">46</td><td class="num">186</td><td class="num">11</td><td class="num">155</td><td class="num">629</td></tr></table></div><p class="tnote">※ 건수는 2014년판 기준이며, 현재 총괄 건수는 확인 중이다.</p>
+<div class="tblwrap"><table class="dtable"><tr><th>구분</th><th>유형문화재</th><th>무형문화재</th><th>기념물</th><th>민속문화재</th><th>문화재자료</th><th>계</th></tr><tr><td>도지정</td><td class="num">346</td><td class="num">71</td><td class="num">187</td><td class="num">14</td><td class="num">193</td><td class="num">811</td></tr></table></div>
 <h3 class="tx">1. 경기도구석기 유적</h3>
 <p class="tx">○연천 전곡리 선사유적 : 한반도에서 가장 오래된 구석기 유적지, 한반도에 전기 구석기시대부터 인류가 존재 확인, 경기북부지역의 한탄강 일대가 우리 역사의 시원임을 알 수 있음. 10만년전부터 인류가 살기 시작, 7차에 걸쳐 3천여 점의 석기 출토</p>
 <p class="tx">가장 특징은 아슐리안형 주먹도끼. 가로날도끼, 뾰족끝찍개 등</p>
@@ -737,8 +755,7 @@
 <h3 class="tx">4.민속놀이</h3>
 <p class="tx">○국가지정 무형유산 - 평택농악, 별산대놀이, 줄타기, 경기도당굿 등</p>
 <div class="tblwrap"><table class="dtable"><tr><th>종목</th><th>음악</th><th>무용</th><th>연극</th><th>놀이,의식</th><th>공예기술</th><th>음식/무예</th><th>기타</th></tr><tr><td>내용</td><td>평택농악</td><td>-</td><td>양주별산대놀이/발탈</td><td>줄타기/양주소놀이굿/경기도도당굿</td><td>악기장/궁시장/유기장/목조각장</td><td>-</td><td>-</td></tr></table></div><p class="tnote">※ 종목 구성은 2014년판 기준이다.</p>
-<p class="tx">○도지정 무형유산</p>
-<div class="tblwrap"><table class="dtable"><tr><th>종목</th><th>음악(8개)</th><th>무용(2개)</th><th>연극</th><th>놀이,의식 (7개)</th><th>공예기술(22개)</th><th>음식/무예 (4개)</th><th>기타</th></tr><tr><td>내용</td><td>광명농악/경기소리/송서율창/파주금산리민요/포천메나리/풀피리/안성금산리민요/양주농악</td><td>승무(살풀이춤)/안성 향당무</td><td>-</td><td>줄타기/구리갈매동도당굿/안성남사당놀이/고양송포호미놀이/김포통진두레놀이/상여회다지소리/과천무동답교놀이</td><td>백동연죽장/방자유기장/조선장/소목장</td><td>계명주/부의주/군포당정옥록주/광주산성소주</td><td></td></tr></table></div><p class="tnote">※ 종목별 개수·구성은 2014년판 기준이며, 현재 도지정 무형유산 총괄 건수는 확인 중이다.</p>
+<p class="tx">○도지정 무형유산 : 경기도 무형유산은 71종목이 지정되어 있다(2024년 8월말 국가유산청 통계 기준). 광명농악, 경기소리, 승무(살풀이춤), 구리 갈매동 도당굿, 김포 통진두레놀이, 계명주, 광주산성소주 등이 대표적이다.</p>
 <p class="tx">-평택농악  : 국가무형유산 제11-2호, 농악은 2014년 유네스코 인류무형유산으로 등재, 농업이 발전함에 따라 웃다리 농악</p>
 <p class="tx">-승무(살풀이춤) : 수원 신출동, 창우나 기녀들이 추던 춤</p>
 <p class="tx">-양주 별산대놀이 : 양반사회를 풍자, 서민생활의 애환을 담은 내용</p>
@@ -849,7 +866,7 @@
 </div>
 </div>
 <div class="note">이 페이지는 「경기도바로알기」 내용을 현재 기준으로 정리한 학습용 자료입니다. 수치는 경기도청·행정안전부·통계청·국가유산청 등 공식 자료를 기준으로 정리했습니다.</div>
-<a class="backlink" href="index.html">← GGJUMP 첫 화면으로</a>
+<a href="index.html" style="display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid #d7e1f5;border-radius:14px;padding:7px 16px 7px 9px;text-decoration:none;box-shadow:0 2px 8px rgba(23,43,99,.10);"><img src="logo.png" alt="GG-jump" style="height:32px;width:auto;display:block;"><span style="font-size:14.5px;font-weight:800;color:#1d4fb8;">첫 화면</span></a>
 </div>
 <script>
 (function () {
@@ -911,13 +928,14 @@
           var um = rest.match(UNITRE);
           if (um) end += um[0].length;
           frag.appendChild(document.createTextNode(text.slice(last, m.index)));
-          var sp = document.createElement('span');
+          let sp = document.createElement('span');
           sp.className = 'blank';
           sp.textContent = text.slice(m.index, end);
           sp.title = '눌러서 확인';
           sp.addEventListener('click', function (ev) {
             ev.stopPropagation();
             sp.classList.toggle('revealed');
+            updateBlankCount();
           });
           frag.appendChild(sp);
           count++;
@@ -1059,6 +1077,39 @@
   document.getElementById('clearSearch').addEventListener('click', function () {
     searchBox.value = ''; clearMarks(); countEl.textContent = ''; searchBox.focus();
   });
+})();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* GGJUMP 공통 게이트 — 로그인 + 구독 확인 전에는 본문을 숨긴다 (클라이언트 측 화면 잠금) */
+(function () {
+  var msg = document.getElementById("ggGateMsg");
+  var btn = document.getElementById("ggGateBtn");
+  function lock(text, href, label) {
+    if (msg) msg.textContent = text;
+    if (btn) { btn.href = href; btn.textContent = label; btn.style.display = "inline-block"; }
+  }
+  function unlock() {
+    document.documentElement.classList.remove("gg-locked");
+    var g = document.getElementById("ggGate");
+    if (g) g.remove();
+  }
+  if (!window.supabase) { lock("연결을 확인할 수 없습니다. 네트워크를 확인해 주세요.", "login.html", "로그인하기"); return; }
+  var db = supabase.createClient("https://scgfnkmwnrtknrsqnrns.supabase.co", "sb_publishable_aMW8gMl7zgkgtU7-ZCKi1w_7LBqYnaW");
+  (async function () {
+    try {
+      var s = await db.auth.getSession();
+      var user = (s.data && s.data.session) ? s.data.session.user : null;
+      if (!user) { lock("로그인이 필요합니다.", "login.html", "로그인하기"); return; }
+      var res = await db.from("profiles").select("subscribed_until").eq("id", user.id).single();
+      var until = (!res.error && res.data) ? res.data.subscribed_until : null;
+      if (until && new Date(until) > new Date()) { unlock(); }
+      else { lock("구독 후 열립니다.", "index.html", "구독하러 가기"); }
+    } catch (e) {
+      lock("확인 중 문제가 발생했습니다. 다시 시도해 주세요.", "index.html", "메인으로 가기");
+    }
+  })();
 })();
 </script>
 </body>
