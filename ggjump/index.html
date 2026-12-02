@@ -232,7 +232,7 @@
     </div>
     <div class="headActions">
       <button class="btn" id="headerSubBtn" style="display:none;">구독하기</button>
-      <div class="wallet" id="walletBox">내 지갑 <b>로그인 필요</b><span class="sub">회원가입하면 가입 포인트 500,000P 지급 · 100P = 1원</span></div>
+      <div class="wallet" id="walletBox">내 지갑 <b>로그인 필요</b><span class="sub">회원가입하면 가입 포인트 500,000P 지급 · 10P = 1원</span></div>
     </div>
   </header>
   <div class="msg" id="headerSubMsg" style="display:none;"></div>
@@ -295,7 +295,7 @@
     <h2>구독하기</h2>
     <p class="desc">구독하면 자료를 모두 볼 수 있어요.</p>
     <p class="price" id="subStatus">지금은 구독 중이 아닙니다.</p>
-    <p class="price">월 구독료 <b>500,000P</b> (5,000원 상당) · 30일 이용</p>
+    <p class="price">월 구독료 <b>500,000P</b> (50,000원 상당) · 30일 이용</p>
     <button class="btn" id="subscribeBtn">포인트로 구독하기</button>
     <div class="msg" id="subMsg"></div>
   </section>
@@ -568,9 +568,9 @@
       var total = state.profile.own_points + state.profile.transferable_points;
       box.innerHTML = esc(state.profile.nickname) + "님 지갑 <b>" + fmt(total) + "</b>" +
         "<span class='sub'>본인 전용 " + fmt(state.profile.own_points) + " · 이전 가능 " +
-        fmt(state.profile.transferable_points) + (isSubscribed() ? " · 구독 중" : "") + " · 100P = 1원</span>";
+        fmt(state.profile.transferable_points) + (isSubscribed() ? " · 구독 중" : "") + " · 10P = 1원</span>";
     } else {
-      box.innerHTML = "내 지갑 <b>로그인 필요</b><span class='sub'>회원가입하면 가입 포인트 500,000P 지급 · 100P = 1원</span>";
+      box.innerHTML = "내 지갑 <b>로그인 필요</b><span class='sub'>회원가입하면 가입 포인트 500,000P 지급 · 10P = 1원</span>";
     }
   }
 

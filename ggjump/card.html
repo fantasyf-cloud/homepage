@@ -5,31 +5,211 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GGJUMP 카드뉴스</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; background: #e8eaee; display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 24px; }
-  .card { width: 640px; height: 640px; background: linear-gradient(150deg, #2f6fed 0%, #1d4fb8 100%); color: #fff; border-radius: 24px; padding: 52px 54px; display: flex; flex-direction: column; box-shadow: 0 8px 30px rgba(0,0,0,.25); }
-  .brand { font-size: 21px; font-weight: 800; letter-spacing: 1px; opacity: .95; }
-  .headline { margin-top: 44px; font-size: 43px; font-weight: 800; line-height: 1.35; letter-spacing: -1px; }
-  .headline .hl { color: #ffd94d; }
-  .sub { margin-top: 26px; font-size: 19px; line-height: 1.65; opacity: .92; }
-  .stats { margin-top: auto; display: flex; gap: 12px; }
-  .stat { flex: 1; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.35); border-radius: 14px; padding: 14px 10px; text-align: center; }
-  .stat b { display: block; font-size: 24px; }
-  .stat span { font-size: 13px; opacity: .85; }
-  .foot { margin-top: 22px; font-size: 13px; opacity: .75; line-height: 1.6; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: Pretendard, "Noto Sans CJK KR", -apple-system, "Malgun Gothic", sans-serif; background: #eceef1; padding: 28px 0 40px; display: flex; flex-direction: column; align-items: center; gap: 28px; word-break: keep-all; color: #18243a; }
+  .serif { font-family: "Noto Serif CJK KR", "Noto Serif KR", serif; }
+  .card { position: relative; width: 640px; max-width: 92vw; aspect-ratio: 1/1; border-radius: 10px; overflow: hidden; padding: 46px; display: flex; flex-direction: column; background: #fff; border: 2px solid #b8c4da; }
+  /* 색인 탭 */
+  .tab { position: absolute; top: 0; left: 46px; background: #203e9e; color: #fff; font-size: 19px; font-weight: 700; padding: 9px 18px 11px; border-radius: 0 0 9px 9px; letter-spacing: .04em; }
+  .headline { font-size: 40px; font-weight: 800; line-height: 1.3; letter-spacing: -0.02em; margin-top: 40px; }
+  /* 표지 */
+  .cover-exam { font-size: 46px; font-weight: 800; letter-spacing: -0.02em; margin-top: 36px; }
+  .cover-key { font-size: 75px; font-weight: 700; line-height: 1.18; letter-spacing: -0.01em; margin-top: 12px; }
+  .filepanel { margin: auto -46px -46px; padding: 26px 46px 30px; background: #203e9e; color: #fff; }
+  .filepanel .mintbar { width: 54px; height: 8px; background: #a5eac2; margin-bottom: 18px; }
+  .filepanel .desc { font-size: 23px; line-height: 1.5; font-weight: 500; }
+  .filepanel .sign { margin-top: 16px; text-align: right; font-size: 20px; font-weight: 800; letter-spacing: .3em; }
+  /* 자료 */
+  .hero { margin-top: 24px; }
+  .hero .big { font-size: 96px; font-weight: 700; color: #203e9e; line-height: 1.05; }
+  .hero .unit { font-size: 44px; font-weight: 700; color: #203e9e; }
+  .hero .cap { font-size: 27px; font-weight: 600; margin-top: 8px; }
+  .rule { border-top: 2px solid #b8c4da; margin: 22px 0; }
+  .subrow { display: flex; align-items: center; gap: 20px; }
+  .subrow .n { font-size: 56px; font-weight: 700; color: #203e9e; line-height: 1; }
+  .subrow .n .u { font-size: 30px; }
+  .subrow .t1 { font-size: 26px; font-weight: 700; }
+  .subrow .t2 { font-size: 21px; color: #5b6b8c; margin-top: 5px; }
+  /* 대조표 */
+  .blue-paper { background: #edf1fb; }
+  .sub { margin-top: 14px; font-size: 24px; color: #33415c; font-weight: 500; }
+  .compare-main { display: flex; align-items: center; gap: 30px; margin-top: 40px; }
+  .compare-main .lab { font-size: 25px; font-weight: 700; }
+  .compare-main .big { font-size: 128px; font-weight: 700; color: #203e9e; line-height: 1.02; }
+  .compare-main .unit { font-size: 44px; font-weight: 700; color: #203e9e; }
+  .book { position: relative; width: 196px; height: 148px; flex: none; margin-left: auto; }
+  .book .page { position: absolute; top: 0; width: 98px; height: 148px; background: #fff; border: 2px solid #b8c4da; background-image: repeating-linear-gradient(#fff 0 17px, #dbe3f2 17px 18px); }
+  .book .pl { left: 0; border-radius: 10px 3px 3px 10px; border-right: 1px solid #b8c4da; }
+  .book .pr { right: 0; border-radius: 3px 10px 10px 3px; border-left: 1px solid #b8c4da; }
+  .book .mark { position: absolute; top: -8px; right: 34px; width: 27px; height: 70px; background: #a5eac2; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%); z-index: 2; }
+  .bottom-line { margin-top: auto; font-size: 26px; font-weight: 500; }
+  .bottom-line b { color: #203e9e; font-weight: 800; }
+  /* 실전 */
+  .rows { margin-top: 36px; }
+  .row { display: flex; align-items: center; gap: 20px; padding: 24px 2px; border-top: 2px solid #b8c4da; }
+  .row:first-child { border-top: none; padding-top: 6px; }
+  .row .ic { flex: none; display: flex; }
+  .row .name { font-size: 32px; font-weight: 700; }
+  .row .meta { margin-left: auto; font-size: 30px; font-weight: 700; color: #203e9e; }
+  .row .meta.sm { font-family: Pretendard, "Noto Sans CJK KR", sans-serif; font-size: 21px; color: #5b6b8c; font-weight: 600; }
+  /* 포인트 */
+  .ledger { margin-top: 42px; display: grid; grid-template-columns: 66px 216px 1fr; column-gap: 16px; align-items: baseline; row-gap: 20px; }
+  .ledger .who { font-size: 22px; font-weight: 700; color: #5b6b8c; }
+  .ledger .amt { font-size: 40px; font-weight: 800; color: #203e9e; letter-spacing: -0.02em; white-space: nowrap; }
+  .ledger .amt.ink { color: #18243a; font-size: 34px; }
+  .ledger .exp { font-size: 24px; font-weight: 600; }
+  .ledger .exp .sm { display: block; font-size: 21px; color: #5b6b8c; font-weight: 500; margin-top: 4px; }
+  .ledger .safe { grid-column: 2 / 4; font-size: 28px; font-weight: 800; margin-top: -6px; }
+  /* 마무리 */
+  .navy-card { background: #203e9e; border-color: #203e9e; color: #fff; }
+  .end-mark { font-size: 22px; font-weight: 800; letter-spacing: .3em; margin-top: 6px; }
+  .end-title { font-size: 54px; font-weight: 800; letter-spacing: -0.02em; margin-top: 64px; }
+  .end-url { margin-top: 20px; font-size: 64px; font-weight: 800; letter-spacing: -0.02em; }
+  .end-url span { border-bottom: 7px solid #a5eac2; padding-bottom: 8px; }
+  .whitepanel { margin: auto -46px -46px; padding: 28px 46px 34px; background: #fff; color: #18243a; }
+  .whitepanel .cobaltbar { width: 54px; height: 8px; background: #203e9e; margin-bottom: 16px; }
+  .whitepanel .l1 { font-size: 22px; font-weight: 500; }
+  .whitepanel .l2 { font-size: 23px; margin-top: 6px; }
+  /* 인포그래픽 요소 */
+  .bars { margin-top: 16px; }
+  .bars .bt { font-size: 20px; font-weight: 700; color: #5b6b8c; margin-bottom: 6px; }
+  .barrow { display: flex; align-items: center; gap: 12px; margin-top: 7px; }
+  .barrow .bl { width: 88px; font-size: 19px; font-weight: 600; flex: none; }
+  .barrow .track { flex: 1; height: 14px; background: #e6ebf5; }
+  .barrow .fill { height: 100%; background: #203e9e; }
+  .barrow .fill.g { background: #12a150; }
+  .barrow .bv { font-size: 19px; font-weight: 700; color: #203e9e; width: 50px; flex: none; }
+  .tl { margin-top: auto; }
+  .tl-row { display: flex; align-items: center; }
+  .tl-dot { width: 15px; height: 15px; border-radius: 50%; background: #edf1fb; border: 3px solid #203e9e; flex: none; }
+  .tl-dot.on { background: #203e9e; }
+  .tl-bar { flex: 1; height: 3px; background: #b8c4da; }
+  .tl-lab { display: flex; justify-content: space-between; font-size: 20px; font-weight: 700; color: #203e9e; margin-top: 9px; }
+  .qbar { display: flex; height: 13px; gap: 2px; margin: 2px 2px 9px; }
+  .qleg { font-size: 17px; color: #5b6b8c; margin: 0 2px 4px; }
 </style>
 </head>
 <body>
-  <div class="card">
-    <div class="brand">GGJUMP</div>
-    <div class="headline">오늘 공부할 시간은 30분.<br>자료 찾는 데<br><span class="hl">몇 분을 쓰고 계신가요?</span></div>
-    <div class="sub">경기도청 전입시험 수기와 연도별 자료집을<br>한곳에서 검색하세요. 흩어진 기록 2,930건,<br>연도·단계별로 정리했습니다.</div>
-    <div class="stats">
-      <div class="stat"><b>2,930건</b><span>아카이브 기록</span></div>
-      <div class="stat"><b>61편</b><span>합격수기</span></div>
-      <div class="stat"><b>148쪽</b><span>연도별 자료집</span></div>
-    </div>
-    <div class="foot">tasy.net · 수업용 모의 구독 — 월 500,000 GG포인트 (5,000원 상당) · 실제 결제 없음</div>
+
+<!-- 1. 표지 -->
+<section class="card">
+  <img src="logo.png" alt="GGJUMP 로고" style="width:104px;height:104px">
+  <div class="cover-exam">경기도청 전입시험,</div>
+  <div class="cover-key serif">합격수기부터<br>면접 질문까지</div>
+  <div class="filepanel">
+    <div class="mintbar"></div>
+    <div class="desc">다음카페 「경기도 전입을 꿈꾸는 사람들」(회원 2,826명)의 기록을 모은 전입시험 준비 공간</div>
+    <div class="sign">GGJUMP</div>
   </div>
+</section>
+
+<!-- 2. 자료 -->
+<section class="card">
+  <span class="tab">자료</span>
+  <h1 class="headline">카페 글 속에 흩어진 기록,<br>주제별로 모았습니다</h1>
+  <div class="hero">
+    <span class="big serif">2,930</span><span class="unit serif">건</span>
+    <div class="cap">시험 후기·기록을 한곳에서</div>
+  </div>
+  <div class="rule"></div>
+  <div class="subrow">
+    <span class="n serif">61<span class="u">편</span></span>
+    <span>
+      <div class="t1">합격수기 주제별 모아보기</div>
+      <div class="t2">필기 준비 · 면접 경험</div>
+    </span>
+  </div>
+  <div class="bars">
+    <div class="bt">합격수기에서 뽑아 정리한 발췌</div>
+    <div class="barrow"><span class="bl">필기 준비</span><span class="track"><span class="fill" style="display:block;width:100%"></span></span><span class="bv">75건</span></div>
+    <div class="barrow"><span class="bl">면접 경험</span><span class="track"><span class="fill" style="display:block;width:79%"></span></span><span class="bv">59건</span></div>
+    <div class="barrow"><span class="bl">면접 질문</span><span class="track"><span class="fill g" style="display:block;width:76%"></span></span><span class="bv">57건</span></div>
+  </div>
+</section>
+
+<!-- 3. 대조표 -->
+<section class="card blue-paper">
+  <span class="tab">대조표</span>
+  <h1 class="headline">「경기도바로알기」, 연도별로<br>무엇이 달라졌을까?</h1>
+  <p class="sub">GGJUMP에서 제공하는 학습자료와 연도별 대조표</p>
+  <div class="compare-main">
+    <div>
+      <div class="lab">연도별 대조표 확정 항목</div>
+      <span class="big serif">40</span><span class="unit serif">건</span>
+    </div>
+    <div class="book">
+      <div class="page pl"></div>
+      <div class="page pr"></div>
+      <div class="mark"></div>
+    </div>
+  </div>
+  <div class="tl">
+    <div class="tl-row"><span class="tl-dot"></span><span class="tl-bar"></span><span class="tl-dot on"></span></div>
+    <div class="tl-lab"><span>2014년판</span><span>현재 기준</span></div>
+  </div>
+  <div class="bottom-line" style="margin-top:26px"><b>2014년판 이후</b> 바뀐 내용 항목별로 대조</div>
+</section>
+
+<!-- 4. 실전 -->
+<section class="card">
+  <span class="tab">실전</span>
+  <h1 class="headline">읽는 자료를 넘어,<br>직접 풀고 쓰며 대비하세요</h1>
+  <div class="rows">
+    <div class="row">
+      <span class="ic"><svg width="36" height="36" viewBox="0 0 36 36"><circle cx="18" cy="18" r="13" fill="none" stroke="#203e9e" stroke-width="3.5"/><circle cx="18" cy="18" r="6" fill="#203e9e"/></svg></span>
+      <span class="name">객관식 퀴즈</span>
+      <span class="meta serif">110문항</span>
+    </div>
+    <div class="qbar">
+      <span style="width:36.4%;background:#203e9e"></span><span style="width:23.6%;background:#4663b8"></span><span style="width:18.2%;background:#7288cc"></span><span style="width:12.7%;background:#12a150"></span><span style="width:9.1%;background:#7bc796"></span>
+    </div>
+    <div class="qleg">문항 구성 — 조합형 40 · 틀린 것 찾기 26 · 설명형 20 · OX 14 · 순서 배열 10</div>
+    <div class="row">
+      <span class="ic"><svg width="36" height="36" viewBox="0 0 36 36"><path d="M6 5 h24 v19 H15 l-7 6 v-6 H6 z" fill="none" stroke="#203e9e" stroke-width="3.5" stroke-linejoin="round"/></svg></span>
+      <span class="name">면접 질문 은행</span>
+      <span class="meta serif">57건</span>
+    </div>
+    <div class="row">
+      <span class="ic"><svg width="36" height="36" viewBox="0 0 36 36"><path d="M24 4 L32 12 L14 30 H6 V22 z" fill="none" stroke="#203e9e" stroke-width="3.5" stroke-linejoin="round"/></svg></span>
+      <span class="name">논술 첨삭</span>
+      <span class="meta sm">500자 이상 작성</span>
+    </div>
+  </div>
+</section>
+
+<!-- 5. 포인트 -->
+<section class="card">
+  <span class="tab">포인트</span>
+  <h1 class="headline">가입 포인트로<br>한 달 구독하세요</h1>
+  <div class="ledger">
+    <span class="who">가입</span>
+    <span class="amt">500,000P</span>
+    <span class="exp">가입하면 지급</span>
+    <span class="who">월</span>
+    <span class="amt">500,000P</span>
+    <span class="exp">자료실 구독</span>
+    <span></span>
+    <span class="safe">가상 포인트라 실제 결제는 없습니다</span>
+  </div>
+  <div class="rule" style="margin:30px 0"></div>
+  <div class="ledger" style="margin-top:0">
+    <span class="who">수기</span>
+    <span class="amt ink">550,000P</span>
+    <span class="exp">합격수기를 쓰면 지급<span class="sm">후배에게 선물하면 구독 1개월분 도착</span></span>
+  </div>
+</section>
+
+<!-- 6. 마무리 -->
+<section class="card navy-card">
+  <div class="end-mark">GGJUMP</div>
+  <div class="end-title">준비 자료 보러 가기</div>
+  <div class="end-url"><span>tasy.net/ggjump</span></div>
+  <div class="whitepanel">
+    <div class="cobaltbar"></div>
+    <div class="l1">다음카페 「경기도 전입을 꿈꾸는 사람들」 기반</div>
+    <div class="l2"><b>카페 회원 2,826명</b> · 시험 후기·기록 <b>2,930건</b></div>
+  </div>
+</section>
+
 </body>
 </html>
