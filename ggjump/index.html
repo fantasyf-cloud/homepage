@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<base href="/ggjump/">
 <title>GGJUMP — 경기도청 전입시험 자료실</title>
 <style>
   :root {
@@ -158,12 +159,19 @@
   .ledger .row { border-bottom: 1px solid #eef1f6; padding: 7px 2px; }
 
   /* ---------- 운영자 회원 관리 표 ---------- */
-  .mtablewrap { overflow-x: auto; }
-  table.mtable { width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.55; }
-  .mtable th, .mtable td { border-bottom: 1px solid #eef1f6; padding: 8px 6px; text-align: left; vertical-align: middle; white-space: nowrap; }
+  .mtablewrap { overflow-x: visible; }
+  table.mtable { width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.55; table-layout: fixed; }
+  .mtable th, .mtable td { border-bottom: 1px solid #eef1f6; padding: 8px 5px; text-align: left; vertical-align: middle; overflow-wrap: break-word; }
+  .mtable th:nth-child(1), .mtable td:nth-child(1) { width: 15%; }
+  .mtable th:nth-child(2), .mtable td:nth-child(2) { width: 23%; word-break: break-all; }
+  .mtable th:nth-child(3), .mtable td:nth-child(3) { width: 11%; white-space: nowrap; }
+  .mtable th:nth-child(4), .mtable td:nth-child(4) { width: 12%; }
+  .mtable th:nth-child(5), .mtable td:nth-child(5) { width: 13%; white-space: nowrap; }
+  .mtable th:nth-child(6), .mtable td:nth-child(6) { width: 26%; }
   .mtable th { color: var(--muted); font-size: 12.5px; font-weight: 700; }
   .mtable .sub { display: block; font-size: 12px; color: var(--muted); }
-  .mtable input[type="number"] { width: 112px; border: 1px solid #d3dae8; border-radius: 9px; padding: 7px 9px; font-size: 13.5px; font-family: inherit; }
+  .mtable td:last-child .btn { margin: 1px 0; }
+  .mtable input[type="number"] { width: 84px; border: 1px solid #d3dae8; border-radius: 9px; padding: 7px 8px; font-size: 13.5px; font-family: inherit; margin: 1px 0; }
   .mtable input[type="number"]:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(47, 111, 237, .16); }
 
   footer { margin-top: 26px; font-size: 12.5px; color: #98a1b0; text-align: center; line-height: 1.8; }
