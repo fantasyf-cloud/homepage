@@ -162,16 +162,22 @@
   .mtablewrap { overflow-x: visible; }
   table.mtable { width: 100%; border-collapse: collapse; font-size: 13.5px; line-height: 1.55; table-layout: fixed; }
   .mtable th, .mtable td { border-bottom: 1px solid #eef1f6; padding: 8px 5px; text-align: left; vertical-align: middle; overflow-wrap: break-word; }
-  .mtable th:nth-child(1), .mtable td:nth-child(1) { width: 15%; }
-  .mtable th:nth-child(2), .mtable td:nth-child(2) { width: 23%; word-break: break-all; }
+  .mtable th:nth-child(1), .mtable td:nth-child(1) { width: 14%; }
+  .mtable th:nth-child(2), .mtable td:nth-child(2) { width: 21%; word-break: break-all; }
   .mtable th:nth-child(3), .mtable td:nth-child(3) { width: 11%; white-space: nowrap; }
-  .mtable th:nth-child(4), .mtable td:nth-child(4) { width: 12%; }
-  .mtable th:nth-child(5), .mtable td:nth-child(5) { width: 13%; white-space: nowrap; }
-  .mtable th:nth-child(6), .mtable td:nth-child(6) { width: 26%; }
+  .mtable th:nth-child(4), .mtable td:nth-child(4) { width: 13%; white-space: nowrap; }
+  .mtable td:nth-child(4) .sub { font-size: 11.5px; }
+  .mtable th:nth-child(5), .mtable td:nth-child(5) { width: 14%; }
+  .mtable th:nth-child(6), .mtable td:nth-child(6) { width: 27%; }
+  .mtable td:nth-child(5) b { white-space: nowrap; font-size: 13px; }
+  .mcontrols { display: flex; flex-direction: column; gap: 6px; }
+  .mcontrols > .btn { width: 100%; }
+  .mgrant { display: flex; gap: 6px; }
+  .mgrant input[type="number"] { flex: 1 1 auto; min-width: 0; width: auto; font-size: 12.5px; padding: 7px 6px; }
+  .mgrant .btn { flex: 0 0 auto; white-space: nowrap; padding: 7px 9px; }
   .mtable th { color: var(--muted); font-size: 12.5px; font-weight: 700; }
   .mtable .sub { display: block; font-size: 12px; color: var(--muted); }
-  .mtable td:last-child .btn { margin: 1px 0; }
-  .mtable input[type="number"] { width: 84px; border: 1px solid #d3dae8; border-radius: 9px; padding: 7px 8px; font-size: 13.5px; font-family: inherit; margin: 1px 0; }
+  .mtable input[type="number"] { border: 1px solid #d3dae8; border-radius: 9px; padding: 7px 8px; font-size: 13.5px; font-family: inherit; }
   .mtable input[type="number"]:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(47, 111, 237, .16); }
 
   footer { margin-top: 26px; font-size: 12.5px; color: #98a1b0; text-align: center; line-height: 1.8; }
@@ -1155,6 +1161,7 @@
       return;
     }
     var now = new Date();
+    var fmtD = function (iso) { var d = new Date(iso); return (d.getFullYear() % 100) + ". " + (d.getMonth() + 1) + ". " + d.getDate() + "."; };
     var html = '<p class="desc" style="margin-bottom:6px;">전체 ' + opMembersCache.length + "명" +
       (q ? " · 검색 결과 " + rows.length + "명" : "") + "</p>" +
       '<div class="mtablewrap"><table class="mtable"><thead><tr>' +
@@ -1163,18 +1170,18 @@
     html += rows.map(function (m) {
       var sub = m.subscribed_until && new Date(m.subscribed_until) > now;
       var subText = sub
-        ? "구독 중<span class='sub'>~" + new Date(m.subscribed_until).toLocaleDateString("ko-KR") + "</span>"
+        ? "구독 중<span class='sub'>~" + fmtD(m.subscribed_until) + "</span>"
         : "미구독";
-      var joined = m.joined_at ? new Date(m.joined_at).toLocaleDateString("ko-KR") : "—";
+      var joined = m.joined_at ? fmtD(m.joined_at) : "—";
       return "<tr>" +
         "<td><b>" + esc(m.nickname) + "</b><span class='sub'>" + esc(m.role) + "</span></td>" +
         "<td>" + esc(m.email) + "</td>" +
         "<td>" + joined + "</td>" +
         "<td>" + subText + "</td>" +
         "<td><b>" + fmt(m.total_points) + "</b><span class='sub'>이전 가능 " + fmt(m.transferable_points) + "</span></td>" +
-        '<td><button class="btn small" data-ext-sub="' + esc(m.member_id) + '" data-nick="' + esc(m.nickname) + '">구독 +30일</button> ' +
-        '<input type="number" min="1000" step="1000" placeholder="지급액(P)" data-grant-amt="' + esc(m.member_id) + '"> ' +
-        '<button class="btn ghost small" data-grant-pts="' + esc(m.member_id) + '" data-nick="' + esc(m.nickname) + '">포인트 지급</button></td>' +
+        '<td><div class="mcontrols"><button class="btn small" data-ext-sub="' + esc(m.member_id) + '" data-nick="' + esc(m.nickname) + '">구독 +30일</button>' +
+        '<span class="mgrant"><input type="number" min="1000" step="1000" placeholder="지급액" data-grant-amt="' + esc(m.member_id) + '">' +
+        '<button class="btn ghost small" data-grant-pts="' + esc(m.member_id) + '" data-nick="' + esc(m.nickname) + '">포인트 지급</button></span></div></td>' +
         "</tr>";
     }).join("");
     html += "</tbody></table></div>";
