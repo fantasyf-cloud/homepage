@@ -173,12 +173,13 @@
   .mcontrols { display: flex; flex-direction: column; gap: 6px; }
   .mcontrols > .btn { width: 100%; }
   .mgrant { display: flex; gap: 6px; }
-  .mgrant input[type="number"] { flex: 1 1 auto; min-width: 0; width: auto; font-size: 12.5px; padding: 7px 6px; }
+  .mgrant input[data-grant-amt] { flex: 1 1 auto; min-width: 0; width: auto; font-size: 12.5px; padding: 7px 6px; }
   .mgrant .btn { flex: 0 0 auto; white-space: nowrap; padding: 7px 9px; }
+  .mcontrols .mdel { width: 100%; color: #c0392b; border-color: #eec5c0; }
   .mtable th { color: var(--muted); font-size: 12.5px; font-weight: 700; }
   .mtable .sub { display: block; font-size: 12px; color: var(--muted); }
-  .mtable input[type="number"] { border: 1px solid #d3dae8; border-radius: 9px; padding: 7px 8px; font-size: 13.5px; font-family: inherit; }
-  .mtable input[type="number"]:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(47, 111, 237, .16); }
+  .mtable input[data-grant-amt] { border: 1px solid #d3dae8; border-radius: 9px; padding: 7px 8px; font-size: 13.5px; font-family: inherit; }
+  .mtable input[data-grant-amt]:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(47, 111, 237, .16); }
 
   footer { margin-top: 26px; font-size: 12.5px; color: #98a1b0; text-align: center; line-height: 1.8; }
 
@@ -1180,8 +1181,9 @@
         "<td>" + subText + "</td>" +
         "<td><b>" + fmt(m.total_points) + "</b><span class='sub'>이전 가능 " + fmt(m.transferable_points) + "</span></td>" +
         '<td><div class="mcontrols"><button class="btn small" data-ext-sub="' + esc(m.member_id) + '" data-nick="' + esc(m.nickname) + '">구독 +30일</button>' +
-        '<span class="mgrant"><input type="number" min="1000" step="1000" placeholder="지급액" data-grant-amt="' + esc(m.member_id) + '">' +
-        '<button class="btn ghost small" data-grant-pts="' + esc(m.member_id) + '" data-nick="' + esc(m.nickname) + '">포인트 지급</button></span></div></td>' +
+        '<span class="mgrant"><input type="text" inputmode="numeric" placeholder="지급액" data-grant-amt="' + esc(m.member_id) + '">' +
+        '<button class="btn ghost small" data-grant-pts="' + esc(m.member_id) + '" data-nick="' + esc(m.nickname) + '">포인트 지급</button></span>' +
+        '<button class="btn ghost small mdel" data-del-member="' + esc(m.member_id) + '" data-nick="' + esc(m.nickname) + '">✕ 회원 삭제</button></div></td>' +
         "</tr>";
     }).join("");
     html += "</tbody></table></div>";
@@ -1215,7 +1217,7 @@
         var id = btn.getAttribute("data-grant-pts");
         var nick = btn.getAttribute("data-nick");
         var input = box.querySelector('[data-grant-amt="' + id + '"]');
-        var amount = input ? Number(input.value) : 0;
+        var amount = input ? Number(String(input.value).replace(/[^0-9]/g, "")) : 0;
         if (!amount || amount <= 0) { setMsg("opMemberMsg", "지급할 포인트를 입력해 주세요.", true); return; }
         if (!window.confirm(nick + "님에게 " + fmt(amount) + "를 지급할까요? (이전 가능 포인트로 들어갑니다)")) return;
         btn.disabled = true;
@@ -1231,6 +1233,31 @@
         }
         if (r.error && isMissingFunctionError(r.error)) {
           setMsg("opMemberMsg", "회원 관리 설정이 아직 끝나지 않았습니다 — 업데이트 SQL 실행이 필요합니다.", true);
+          btn.disabled = false;
+          return;
+        }
+        handleRpcResult(r, "opMemberMsg");
+        await refreshAll();
+      });
+    });
+    box.querySelectorAll("[data-del-member]").forEach(function (btn) {
+      btn.addEventListener("click", async function () {
+        var nick = btn.getAttribute("data-nick");
+        if (!window.confirm(nick + "님을 삭제할까요? 로그인 계정·포인트·퀴즈/논술 기록이 모두 사라지고 되돌릴 수 없습니다.")) return;
+        if (!window.confirm("정말 삭제합니다. 삭제 후에는 복구할 수 없습니다.")) return;
+        btn.disabled = true;
+        var r;
+        try {
+          r = await db.rpc("admin_delete_member", {
+            member_id: btn.getAttribute("data-del-member")
+          });
+        } catch (e) {
+          setMsg("opMemberMsg", "서버에 연결하지 못했습니다. 네트워크를 확인한 뒤 다시 시도해 주세요.", true);
+          btn.disabled = false;
+          return;
+        }
+        if (r.error && isMissingFunctionError(r.error)) {
+          setMsg("opMemberMsg", "회원 삭제 설정이 아직 끝나지 않았습니다 — 업데이트 SQL 실행이 필요합니다.", true);
           btn.disabled = false;
           return;
         }
