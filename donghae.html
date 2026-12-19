@@ -301,10 +301,10 @@ function render(){if(!ready)return;const u=unit();$('zzz').style.left=(pos.x+30*
 function clearPaws(){paws.replaceChildren();}
 paws.addEventListener('animationend',e=>{if(e.target.classList.contains('pawprint'))e.target.remove();});
 function pawAt(p,angle,u,leg){if(!inside(p,rawSand))return;const el=document.createElement('span');el.className='pawprint'+((beach==='naksan'||beach==='namhae')?' light':'');el.dataset.leg=leg;el.style.left=p.x+'px';el.style.top=p.y+'px';el.style.width=(13*u)+'px';el.style.height=(16*u)+'px';el.style.transform=`translate(-50%,-50%) rotate(${angle}deg)`;paws.appendChild(el);while(paws.childElementCount>MAX_PAWS)paws.firstElementChild.remove();}
-function resetLegs(){phaseTravel=0;phase=0;spriteFrame=-1;lastStamp=-1;stepAcc=0;}
+function resetLegs(keepPhase=false){if(!keepPhase){phaseTravel=0;phase=0;lastStamp=-1;stepAcc=0;}spriteFrame=-1;}
 function gait(distance,dx,dy,start){
- const u=unit(),stride=view==='side'?114:86,model=SPRITES[view];if(!model)return;
- phaseTravel+=distance/(stride*u);phase=phaseTravel%1;
+ const u=unit(),stride=view==='side'?106:82,model=SPRITES[view];if(!model)return;
+ phaseTravel+=Math.max(distance,.05)/(stride*u);phase=phaseTravel%1;
  const frame=Math.floor(phase*6)%6;
  if(frame!==spriteFrame||start){model.node.setAttribute('transform','translate('+(-frame*300)+' '+(-model.row*240)+')');spriteFrame=frame;}
  // 각 반 걸음의 접지 사진에서 실제 발 아래에만 발자국을 찍는다.
@@ -312,7 +312,7 @@ function gait(distance,dx,dy,start){
  if(beat!==lastStamp){lastStamp=beat;const contacts=model.contacts[frame];if(contacts.length){let p;if(view==='side'){p=beat%2?contacts[0]:contacts[contacts.length-1];}else{p=contacts.length>1?contacts[beat%contacts.length]:contacts[0];}
  const mirror=view==='side'?facing:1;pawAt({x:pos.x+(p.x-150)*u*mirror,y:pos.y+(p.y-232)*u},Math.atan2(dy,dx)*180/Math.PI+90,u,'photo-'+view+'-'+(beat%2));}}
 }
-function setMoving(on){if(moving===on)return;moving=on;cat.classList.toggle('moving',on);cat.setAttribute('aria-label',on?'모래 위를 걷는 갈색 줄무늬 장모 고양이':(sitFacing==='me'?'화면 쪽을 바라보며 앉은 갈색 줄무늬 장모 고양이':'바다를 바라보며 앉은 갈색 줄무늬 장모 고양이'));if(!on){resetLegs();view='sit';cat.dataset.view=sitViewName();}renderDirty=true;}
+function setMoving(on){if(moving===on){if(on&&view!=='side'&&view!=='front'&&view!=='back'){view='side';cat.dataset.view='side';}return;}moving=on;cat.classList.toggle('moving',on);cat.setAttribute('aria-label',on?'모래 위를 걷는 갈색 줄무늬 장모 고양이':(sitFacing==='me'?'화면 쪽을 바라보며 앉은 갈색 줄무늬 장모 고양이':'바다를 바라보며 앉은 갈색 줄무늬 장모 고양이'));if(!on){spriteFrame=-1;lastStamp=-1;stepAcc=0;view='sit';cat.dataset.view=sitViewName();}else if(view!=='side'&&view!=='front'&&view!=='back'){view='side';cat.dataset.view='side';}renderDirty=true;}
 function setPressed(id,on){const el=$(id),value=String(on);if(el.getAttribute('aria-pressed')!==value){el.classList.toggle('on',on);el.setAttribute('aria-pressed',value);}}
 function controls(){setPressed('btnWatch',!moving&&!target&&!autoWalk);setPressed('btnWalk',autoWalk);setPressed('btnFire',fireworks);}
 function requestTick(){if(!raf&&!document.hidden){lastTime=0;raf=requestAnimationFrame(frame);}}
@@ -328,8 +328,8 @@ function frame(ts){
   else if(target){vx=target.x-pos.x;vy=target.y-pos.y;if(Math.hypot(vx,vy)<1){pos={...target};target=null;if(autoWalk)autoDirection*=-1;renderDirty=true;dest.classList.remove('show');vx=vy=0;}}
   else if(autoWalk){const xs=safe.map(p=>p.x);for(let attempt=0;attempt<2&&!target;attempt++){const x=autoDirection>0?Math.max(...xs)-1:Math.min(...xs)+1,q=project({x,y:pos.y});if(Math.hypot(q.x-pos.x,q.y-pos.y)>=3)target=q;else autoDirection*=-1;}if(!target){autoWalk=false;setStatus('이 자리에서 잠깐 바다를 바라봐요.');}vx=target?target.x-pos.x:0;vy=target?target.y-pos.y:0;}
   const length=Math.hypot(vx,vy);let distance=0,dx=0,dy=0,start=false;
-  if(length>.001){const amount=Math.min(speed*dt,target?length:Infinity),candidate=project({x:pos.x+vx/length*amount,y:pos.y+vy/length*amount});dx=candidate.x-pos.x;dy=candidate.y-pos.y;distance=Math.hypot(dx,dy);if(distance>.005){dx/=distance;dy/=distance;const previousFacing=facing;if(Math.abs(dx)>.15)facing=dx>0?1:-1;start=!moving||previousFacing!==facing;const pv=view;view=Math.abs(dy)>Math.abs(dx)*1.15?(dy<0?'back':'front'):'side';if(pv!==view)start=true;cat.dataset.view=view;pos=candidate;setMoving(true);if(start)resetLegs();gait(distance,dx,dy,start);renderDirty=true;}else{setMoving(false);if(autoWalk){target=null;autoDirection*=-1;}}}
-  if(!length||distance<=.005)setMoving(false);
+  if(length>.001){const amount=Math.min(speed*dt,target?length:Infinity),candidate=project({x:pos.x+vx/length*amount,y:pos.y+vy/length*amount});dx=candidate.x-pos.x;dy=candidate.y-pos.y;distance=Math.hypot(dx,dy);if(distance>.15){dx/=distance;dy/=distance;const previousFacing=facing;if(Math.abs(dx)>.15)facing=dx>0?1:-1;const wasMoving=moving;start=!wasMoving||previousFacing!==facing;const pv=view,ratio=Math.abs(dy)/(Math.abs(dx)||.0001);view=(pv==='side'||pv==='sit'||pv==='frontsit')?(ratio>1.35?(dy<0?'back':'front'):'side'):(ratio<.95?'side':(dy<0?'back':'front'));if(pv!==view)start=true;pos=candidate;cat.dataset.view=view;setMoving(true);if(start)resetLegs(wasMoving);gait(distance,dx,dy,start);renderDirty=true;}else{setMoving(false);if(autoWalk){target=null;autoDirection*=-1;}}}
+  if(!length||distance<=.15)setMoving(false);
   if(renderDirty)render();controls();
  }
  if(night&&fireworks){fireClock+=dt;if(fireClock>1.65){launch();fireClock=0;}}
